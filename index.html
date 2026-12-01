@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="kk" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Сәтбаевтың картасы — Қаныш Имантайұлы Сәтбаевтың геологиялық мұрасы туралы интерактивті карта (қазақша, English, русский)." />
+    <meta name="theme-color" content="#0F2F57" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Сәтбаевтың картасы</title>
+    <script>
+      // Apply the saved / system theme before first paint (avoids a flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('satbayev-theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', t);
+          var l = localStorage.getItem('satbayev-lang');
+          if (l === 'kk' || l === 'en' || l === 'ru') document.documentElement.lang = l;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Бұл сайтқа JavaScript қажет. / This site needs JavaScript. / Для работы сайта нужен JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
