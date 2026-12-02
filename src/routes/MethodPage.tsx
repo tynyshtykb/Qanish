@@ -5,7 +5,7 @@ import ConfidenceBadge from '../components/ConfidenceBadge';
 import CitedText, { Cite } from '../components/CitedText';
 import OrnamentDivider from '../components/OrnamentDivider';
 import ShanyrakLoader from '../components/ShanyrakLoader';
-import { DISPUTES, UNVERIFIED } from '../lib/data';
+import { DISPUTES, PEOPLE, UNVERIFIED } from '../lib/data';
 import { useL } from '../lib/l10n';
 import type { Confidence } from '../types';
 import s from './MethodPage.module.css';
@@ -93,6 +93,21 @@ export default function MethodPage() {
               </p>
               <p>
                 <CitedText text={L(u.note)} />
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className={s.spaced}>{t('people.title')}</h2>
+        <p className="small muted">{t('people.note')}</p>
+        <ul className={s.unverified}>
+          {PEOPLE.map((p) => (
+            <li key={p.id} className="card">
+              <p className={s.uTopic}>
+                {L(p.name)} <span className="badge badge--neutral">{t(`people.relation.${p.relation}`)}</span> <ConfidenceBadge level={p.confidence} />
+              </p>
+              <p>
+                <CitedText text={L(p.text)} />
               </p>
             </li>
           ))}

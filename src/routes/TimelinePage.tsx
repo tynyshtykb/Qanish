@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Timeline from '../components/Timeline';
-import MapView from '../components/MapView';
+import MapView from '../components/MapViewLeaflet';
 import CitedText from '../components/CitedText';
 import ConfidenceBadge from '../components/ConfidenceBadge';
 import VariantsBox from '../components/VariantsBox';

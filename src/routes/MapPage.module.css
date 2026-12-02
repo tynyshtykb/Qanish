@@ -90,3 +90,9 @@
   .thenNowBtn { top: 10px; right: 10px; }
   :global(.leaflet-bottom) { bottom: var(--sheet-h); }
 }
+
+.busBtn { position: absolute; top: 12px; right: 190px; z-index: 1060; box-shadow: var(--shadow); }
+.busBtn[aria-pressed='true'] { --btn-bg: var(--kok); --btn-fg: #fff; --btn-border: var(--kok-dark); }
+.busIcon { display: inline-block; width: 14px; height: 26px; }
+.busIcon svg { width: 14px; height: 26px; }
+@media (max-width: 767px) { .busBtn { top: 56px; right: 10px; } }

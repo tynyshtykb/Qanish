@@ -12,6 +12,7 @@ const LINKS = [
   { to: '/', key: 'map', end: true },
   { to: '/timeline', key: 'timeline' },
   { to: '/sources', key: 'sources' },
+  { to: '/photos', key: 'photos' },
   { to: '/quiz', key: 'quiz' },
   { to: '/method', key: 'method' },
   { to: '/youth', key: 'youth' },

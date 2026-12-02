@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { LAST_STOP, PLACES, PLACE_INDEX, SOURCE_BY_ID, asset, placeById } from '../lib/data';
+import { LAST_STOP, PLACES, PLACE_INDEX, SOURCE_BY_ID, placeById } from '../lib/data';
+import { photoById, photosForPlace } from '../lib/photos';
+import PhotoCard from './PhotoCard';
 import { useL } from '../lib/l10n';
 import { useApp } from '../store';
-import type { L10n, Place, PlaceImage } from '../types';
+import type { L10n, Place } from '../types';
 import CitedText, { Cite } from './CitedText';
 import ConfidenceBadge from './ConfidenceBadge';
 import OrnamentDivider from './OrnamentDivider';
@@ -13,34 +15,7 @@ import { IconLeft, IconPin, IconPlay, IconRight, IconSpark, IconToday } from './
 import { Shanyrak } from './ornaments';
 import s from './PlacePanel.module.css';
 
-/* ---------- figure / placeholders ---------- */
-
-export function Figure({ image, className = '' }: { image: PlaceImage; className?: string }) {
-  const { t } = useTranslation();
-  const L = useL();
-  return (
-    <figure className={`${s.figure} ${className}`}>
-      <img src={asset(image.src)} alt={L(image.alt)} loading="lazy" decoding="async" />
-      <figcaption>
-        {L(image.caption)}{' '}
-        <span className={s.credit}>
-          {t('place.author')}: {image.author} · {t('place.licence')}:{' '}
-          {image.licenceUrl ? (
-            <a href={image.licenceUrl} target="_blank" rel="noopener noreferrer">
-              {image.licence}
-            </a>
-          ) : (
-            image.licence
-          )}{' '}
-          ·{' '}
-          <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">
-            {t('place.source')}: Wikimedia Commons
-          </a>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
+/* ---------- placeholder ---------- */
 
 function Placeholder({ title, text }: { title: string; text?: string }) {
   return (
@@ -62,7 +37,7 @@ function Intro() {
   const play = useApp((st) => st.play);
   const startTour = useApp((st) => st.startTour);
   const goToStop = useApp((st) => st.goToStop);
-  const portrait = placeById('almaty')?.image;
+  const portrait = photoById('ph-satbayev-1946');
 
   return (
     <div className={s.intro}>
@@ -74,7 +49,7 @@ function Intro() {
           <p className={s.subtitle}>{t('hero.subtitle')}</p>
         </div>
       </div>
-      {portrait && <Figure image={portrait} className={s.portrait} />}
+      {portrait && <PhotoCard photo={portrait} compact className={s.portrait} />}
       <p className={s.hook}>{t('hero.hook')}</p>
       <p className="small muted">{t('hero.research')}</p>
       <p>{t('hero.lead')}</p>
@@ -115,9 +90,12 @@ function Detail({ place }: { place: Place }) {
   const { t } = useTranslation();
   const L = useL();
   const goToStop = useApp((st) => st.goToStop);
+  const enterPlace = useApp((st) => st.enterPlace);
+  const glMap = useApp((st) => st.glMap);
   const showAll = useApp((st) => st.showAll);
   const openSources = useApp((st) => st.openSources);
   const index = PLACE_INDEX.get(place.id) ?? 0;
+  const photos = photosForPlace(place.id);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const L10 = (o: L10n) => L(o);
 
@@ -150,11 +128,10 @@ function Detail({ place }: { place: Place }) {
         </span>
       </div>
 
-      {place.image?.src ? (
-        <Figure image={place.image} />
-      ) : !place.archive ? (
-        <Placeholder title={t('place.imageNone')} />
-      ) : null}
+      {photos.length ? <PhotoCard photo={photos[0]} gallery={photos} /> : !place.archive ? <Placeholder title={t('place.imageNone')} /> : null}
+      <button type="button" className="btn btn--primary" style={{ marginBottom: '1rem' }} onClick={() => enterPlace(index)}>
+        {glMap === false ? t('scene.enter2d') : t('scene.enter')}
+      </button>
       {place.archive && <Placeholder title={t('place.archive')} text={L(place.archive)} />}
 
       <h3 className="visually-hidden">{t('place.story')}</h3>

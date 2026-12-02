@@ -1,0 +1,236 @@
+[
+  {
+    "id": "ph-bayanaul-village",
+    "file": "photos/bayanaul-village.jpg",
+    "title": {
+      "kk": "Баянауыл ауылының панорамасы: орман, көл және тастақ таулар",
+      "en": "Panorama of Bayanaul village with forest, a lake and rocky hills",
+      "ru": "Панорама села Баянаул: лес, озеро и скалистые сопки"
+    },
+    "caption": {
+      "kk": "Баянауыл ауылы — аудан орталығы (2017). Сәтбаевтың туған жері — Теңдік маңы — бұл суретке кірмейді.",
+      "en": "Bayanaul village, the district centre (2017). Satbayev's birthplace, the Tendik area, is not in this view.",
+      "ru": "Село Баянаул — районный центр (2017). Место рождения Сатпаева, окрестности Тендика, в кадр не попадает."
+    },
+    "year": "2017",
+    "placeId": "tendik",
+    "author": "Coopypasted",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%BB%D0%BE_%D0%91%D0%B0%D1%8F%D0%BD%D0%B0%D1%83%D0%BB.jpg",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "usedIn": [
+      "place:tendik",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-tomsk-tpu",
+    "file": "photos/tomsk-tpu.jpg",
+    "title": {
+      "kk": "Кешкі жарықтағы үш қабатты классикалық ғимарат, алдында қар үйінділері мен шамдар",
+      "en": "Three-storey classical building lit up in the evening, with snowbanks and street lamps in front",
+      "ru": "Трёхэтажное классическое здание в вечерней подсветке, перед ним сугробы и фонари"
+    },
+    "caption": {
+      "kk": "Томск политехникалық университетінің бас корпусы, қысқы кеш (2011).",
+      "en": "Main building of Tomsk Polytechnic University on a winter evening (2011).",
+      "ru": "Главный корпус Томского политехнического университета зимним вечером (2011)."
+    },
+    "year": "2011",
+    "placeId": "tomsk",
+    "author": "Павел Андрющенко",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%A2%D0%9F%D0%A3_(%D0%A2%D0%BE%D0%BC%D1%81%D0%BA).jpg",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "usedIn": [
+      "place:tomsk",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-karsakpay-station",
+    "file": "photos/karsakpay-station.jpg",
+    "title": {
+      "kk": "Қарсақпай кенті: ескі зауыттың екі мұржасы, қираған ғимараттар және тау жыныстарының үйінділері",
+      "en": "Karsakpay settlement: two old factory chimneys, ruined buildings and rock dumps",
+      "ru": "Посёлок Карсакпай: две старые заводские трубы, разрушенные здания и отвалы породы"
+    },
+    "caption": {
+      "kk": "Қарсақпай кенті: ескі зауыт мұржалары мен қираған ғимараттар (Commons-та 2000 жыл деп белгіленген).",
+      "en": "Karsakpay settlement: old factory chimneys and ruined buildings (dated 2000 on Commons).",
+      "ru": "Посёлок Карсакпай: старые заводские трубы и разрушенные здания (на Commons датировано 2000 годом)."
+    },
+    "year": "2000",
+    "placeId": "karsakpay",
+    "author": "Alexey83g",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karsakpay_railway_station_Ulytau_Kazakhstan.jpg",
+    "license": "public-domain",
+    "licenseLabel": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "usedIn": [
+      "place:karsakpay",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-karaganda-spoil-tips",
+    "file": "photos/karaganda-spoil-tips.jpg",
+    "title": {
+      "kk": "Дала ортасындағы екі үлкен конус тәрізді қызғылт-қоңыр террикон, бұлтты аспан",
+      "en": "Two large cone-shaped reddish-brown spoil tips in the steppe under a cloudy sky",
+      "ru": "Два больших конусообразных красно-коричневых террикона в степи под облачным небом"
+    },
+    "caption": {
+      "kk": "Қарағанды маңындағы террикондар — тау жыныстарының үйінділері (2006).",
+      "en": "Spoil tips (slag heaps) near Karaganda (2006).",
+      "ru": "Терриконы под Карагандой (2006)."
+    },
+    "year": "2006",
+    "placeId": "karaganda",
+    "author": "Wassily",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Terril_Kg.JPG",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "usedIn": [
+      "place:karaganda",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-zhezkazgan",
+    "file": "photos/zhezkazgan.jpg",
+    "title": {
+      "kk": "Күн батардағы «ЖЕЗҚАЗҒАН» жазуы бар қала белгісінің сұлбасы",
+      "en": "Silhouette of the “ЖЕЗҚАЗҒАН” city sign at sunset",
+      "ru": "Силуэт городского знака с надписью «ЖЕЗҚАЗҒАН» на закате"
+    },
+    "caption": {
+      "kk": "Жезқазған: қала атауы жазылған белгі, күн батарда.",
+      "en": "Zhezkazgan: the city-name sign at sunset.",
+      "ru": "Жезказган: знак с названием города на закате."
+    },
+    "placeId": "zhezkazgan",
+    "author": "Almaz Tleuliev",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezkazgan_02.jpg",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "usedIn": [
+      "place:zhezkazgan",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-ulytau-mountains",
+    "file": "photos/ulytau-mountains.jpg",
+    "title": {
+      "kk": "Ұлытау таулары: тастақ жоталар мен кең дала, ашық көк аспан",
+      "en": "The Ulytau mountains: rocky ridges, wide steppe and a clear blue sky",
+      "ru": "Горы Улытау: скалистые хребты, широкая степь и ясное небо"
+    },
+    "caption": {
+      "kk": "Ұлытау таулары (2020).",
+      "en": "The Ulytau mountains (2020).",
+      "ru": "Горы Улытау (2020)."
+    },
+    "year": "2020",
+    "placeId": "ulytau",
+    "author": "Droppank",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D1%8B_%D0%A3%D0%BB%D1%8B%D1%82%D0%B0%D1%83_2.jpg",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "usedIn": [
+      "place:ulytau",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-zhezdy",
+    "file": "photos/zhezdy.jpg",
+    "title": {
+      "kk": "Алдыңғы жақта қызғылт жартас, сол жақта су, артта көпқабатты үйлер",
+      "en": "A reddish rock in the foreground, water on the left and apartment blocks behind",
+      "ru": "Красноватая скала на переднем плане, слева вода, за ней многоэтажные дома"
+    },
+    "caption": {
+      "kk": "Жезді кенті: жартас, су және тұрғын үйлер (2008; Commons сипаттамасы — «Jezdi»).",
+      "en": "Zhezdy settlement: a rocky outcrop, water and houses (2008; Commons description: “Jezdi”).",
+      "ru": "Посёлок Жезды: скала, вода и дома (2008; описание на Commons — «Jezdi»)."
+    },
+    "year": "2008",
+    "placeId": "zhezdy",
+    "author": "Jezdy (Wikimedia Commons user)",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezdi2.jpg",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "usedIn": [
+      "place:zhezdy",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-satbayev-1946",
+    "file": "photos/satbayev-1946.jpg",
+    "title": {
+      "kk": "Қаныш Сәтбаевтың портреті, газет беті: костюм, галстук, астында «К. И. САТПАЕВ» деген жазу",
+      "en": "Newspaper portrait of Kanysh Satbayev in a suit and tie, captioned “К. И. САТПАЕВ”",
+      "ru": "Газетный портрет Каныша Сатпаева в костюме и галстуке с подписью «К. И. САТПАЕВ»"
+    },
+    "caption": {
+      "kk": "Қ. И. Сәтбаев. «Казахстанская правда» газеті, 1946 жылғы 18 қаңтар, 3-бет.",
+      "en": "K. I. Satbayev. Kazakhstanskaya Pravda newspaper, 18 January 1946, page 3.",
+      "ru": "К. И. Сатпаев. Газета «Казахстанская правда», 18 января 1946 года, с. 3."
+    },
+    "year": "1946",
+    "placeId": "almaty",
+    "author": "Unknown author",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanysh_Satpayev_from_Kazakhstanskaya_Pravda_18_January_1946.jpg",
+    "license": "public-domain",
+    "licenseLabel": "Public domain",
+    "usedIn": [
+      "place:almaty",
+      "hero",
+      "quiz-result",
+      "photo-credits"
+    ]
+  },
+  {
+    "id": "ph-satbayev-city-library",
+    "file": "photos/satbayev-city-library.jpg",
+    "title": {
+      "kk": "Сәтбаев қаласындағы көпқабатты үйдің бірінші қабатындағы кітапхана, алдында жас ағаштар",
+      "en": "Library on the ground floor of an apartment block in Satbayev city, with young trees in front",
+      "ru": "Библиотека на первом этаже многоэтажного дома в городе Сатпаев, перед ней молодые деревья"
+    },
+    "caption": {
+      "kk": "Сәтбаев қаласының орталықтандырылған кітапханасы (2012).",
+      "en": "Central library system of Satbayev city (2012).",
+      "ru": "Централизованная библиотека города Сатпаев (2012)."
+    },
+    "year": "2012",
+    "placeId": "satbayev",
+    "author": "Elmira satpaev",
+    "collection": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D3%99%D1%82%D0%B1%D0%B0%D0%B5%D0%B2_%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B%D0%BD%D1%8B%D2%A3_%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D0%BD%D0%B4%D1%8B%D1%80%D1%8B%D0%BB%D2%93%D0%B0%D0%BD_%D0%BA%D1%96%D1%82%D0%B0%D0%BF%D1%85%D0%B0%D0%BD%D0%B0%D1%81%D1%8B.JPG",
+    "license": "cc-by-sa",
+    "licenseLabel": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "usedIn": [
+      "place:satbayev",
+      "photo-credits"
+    ]
+  }
+]

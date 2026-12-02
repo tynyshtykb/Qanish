@@ -1,0 +1,131 @@
+[
+  {
+    "id": "krzhizhanovsky",
+    "name": {
+      "kk": "Г. М. Кржижановский (Госплан төрағасы)",
+      "en": "G. M. Krzhizhanovsky (Gosplan chairman)",
+      "ru": "Г. М. Кржижановский (председатель Госплана)"
+    },
+    "relation": "reception",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      18
+    ],
+    "text": {
+      "kk": "1930 жылдың көктемінде Сәтбаевты қабылдап, оның ВСНХ шешіміне қарсы дәлелдерін тыңдады [1]. [18] бетінің автоматты тексеруі өтпеді — қолмен салыстырыңыз.",
+      "en": "Received Satbayev in spring 1930 and heard his arguments against a VSNKh decision [1]. Page [18] could not be checked automatically — compare it by hand.",
+      "ru": "Принял Сатпаева весной 1930 года и выслушал его доводы против решения ВСНХ [1]. Страницу [18] автоматически проверить не удалось — сверьте вручную."
+    }
+  },
+  {
+    "id": "obruchev",
+    "name": {
+      "kk": "В. А. Обручев",
+      "en": "V. A. Obruchev",
+      "ru": "В. А. Обручев"
+    },
+    "relation": "sceptic",
+    "confidence": "sources-differ",
+    "sourceIds": [
+      27,
+      30
+    ],
+    "text": {
+      "kk": "[27] бойынша 1934 жылғы сессияда ол Алтайды жақтап, Жезқазғанға күмәнмен қарады; [30] оны қатысушылар тізімінде атайды, бірақ ұстанымын көрсетпейді. Оқылған дереккөздердің ешқайсысы оның кейін сендіргенін айтпайды.",
+      "en": "According to [27], at the 1934 session he favoured Altai and was sceptical of Zhezkazgan; [30] lists him among the attendees without a stance. None of the sources I read says he was convinced later.",
+      "ru": "По [27], на сессии 1934 года он отстаивал Алтай и скептически относился к Джезказгану; [30] называет его среди участников без указания позиции. Ни один из прочитанных источников не говорит, что он потом согласился."
+    }
+  },
+  {
+    "id": "gubkin",
+    "name": {
+      "kk": "И. М. Губкин",
+      "en": "I. M. Gubkin",
+      "ru": "И. М. Губкин"
+    },
+    "relation": "review",
+    "confidence": "unverified",
+    "sourceIds": [
+      30
+    ],
+    "text": {
+      "kk": "Тек [30]-да 1934 жылғы сессия қатысушыларының тізімінде аталады; позициясы көрсетілмейді. Бір дереккөз — тексеру қажет.",
+      "en": "Named only in [30], in the list of attendees of the 1934 session; no stance given. A single source — needs verification.",
+      "ru": "Назван только в [30] в списке участников сессии 1934 года; позиция не указана. Один источник — требуется проверка."
+    }
+  },
+  {
+    "id": "ordzhonikidze",
+    "name": {
+      "kk": "Г. К. Орджоникидзе (ауыр өнеркәсіп халық комиссары)",
+      "en": "G. K. Ordzhonikidze (People’s Commissar for Heavy Industry)",
+      "ru": "Г. К. Орджоникидзе (нарком тяжёлой промышленности)"
+    },
+    "relation": "supporter",
+    "confidence": "confirmed",
+    "sourceIds": [
+      6,
+      30
+    ],
+    "text": {
+      "kk": "1934 жылғы желтоқсандағы қабылдау [6][30]: [6] күнін 31 желтоқсан деп көрсетеді. Ірі Жезқазған комбинатын салуға қолдауы туралы дерек тек [30]-да (шамамен 1936–37) — тексеру қажет.",
+      "en": "The December 1934 reception [6][30]; [6] dates it 31 December. His support for building the large Zhezkazgan combine appears only in [30] (about 1936–37) — needs verification.",
+      "ru": "Приём в декабре 1934 года [6][30]; [6] датирует его 31 декабря. Поддержка строительства большого Джезказганского комбината есть только в [30] (около 1936–37 гг.) — требуется проверка."
+    }
+  },
+  {
+    "id": "fersman",
+    "name": {
+      "kk": "А. Е. Ферсман",
+      "en": "A. E. Fersman",
+      "ru": "А. Е. Ферсман"
+    },
+    "relation": "editor",
+    "confidence": "confirmed",
+    "sourceIds": [
+      32
+    ],
+    "text": {
+      "kk": "1940 жылғы КСРО ҒА жинағының (автор Ф. В. Чухров) бас редакторы [32]. Бұл — бір энциклопедиялық дерек; жеке достық расталмаған.",
+      "en": "Editor-in-chief of the 1940 USSR Academy volume (author F. V. Chukhrov) [32]. A single encyclopedic source; no personal friendship is confirmed.",
+      "ru": "Главный редактор тома АН СССР 1940 года (автор Ф. В. Чухров) [32]. Один энциклопедический источник; личная дружба не подтверждена."
+    }
+  },
+  {
+    "id": "vernadsky",
+    "name": {
+      "kk": "В. И. Вернадский",
+      "en": "V. I. Vernadsky",
+      "ru": "В. И. Вернадский"
+    },
+    "relation": "unknown",
+    "confidence": "unverified",
+    "sourceIds": [
+      33
+    ],
+    "text": {
+      "kk": "Тек сапасыз скандағы құжатта аталады; байланысы расталмаған.",
+      "en": "Mentioned only in a poor-quality scan; the connection is unverified.",
+      "ru": "Упоминается только в скане низкого качества; связь не подтверждена."
+    }
+  },
+  {
+    "id": "committee",
+    "name": {
+      "kk": "Геологиялық комитет / ВСНХ",
+      "en": "Geological Committee / VSNKh",
+      "ru": "Геологический комитет / ВСНХ"
+    },
+    "relation": "sceptic",
+    "confidence": "sources-differ",
+    "sourceIds": [
+      29
+    ],
+    "text": {
+      "kk": "[29] бойынша Геологиялық комитет үлкен кен қорларына сенбеді (қор 60 мың тонна деп есептелді). 1933 жылғы қаржыландыруды қысқарту [18][34] дереккөздеріне жатқызылады, бірақ тексерілмеді.",
+      "en": "According to [29] the Geological Committee doubted large deposits (put at 60 thousand tonnes). A 1933 funding cut is attributed to [18][34] but was not verified.",
+      "ru": "По [29] Геологический комитет не верил в большие запасы (оценка — 60 тысяч тонн). Сокращение финансирования в 1933 году приписывается [18][34], но не проверено."
+    }
+  }
+]

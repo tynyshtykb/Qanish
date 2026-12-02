@@ -125,3 +125,54 @@ export type UnverifiedItem = {
   topic: L10n;
   note: L10n;
 };
+
+/* ---------- photos ---------- */
+export type PhotoLicense = 'public-domain' | 'cc-by' | 'cc-by-sa' | 'permission' | 'own';
+export type Photo = {
+  id: string;
+  /** Path under /public, e.g. "photos/zhezkazgan.jpg" (max 1920 px wide). */
+  file: string;
+  /** Optional responsive variants for srcset. */
+  srcset?: { file: string; w: number }[];
+  title: L10n;
+  caption: L10n;
+  year?: string;
+  yearApproximate?: boolean;
+  placeId?: string;
+  author: string;
+  collection: string;
+  sourceUrl?: string;
+  license: PhotoLicense;
+  /** Extension: exact licence name, e.g. "CC BY-SA 4.0". */
+  licenseLabel?: string;
+  licenseUrl?: string;
+  permissionNote?: string;
+  usedIn: string[];
+};
+
+/* ---------- quiz v2 ---------- */
+export type QuizTier = 'easy' | 'medium' | 'hard';
+export type QuizKind = 'fact' | 'sources-differ' | 'spot-unverified' | 'order';
+export type QuizQ = {
+  id: string;
+  tier: QuizTier;
+  type: QuizKind;
+  q: L10n;
+  /** Answer options (not for `order`). */
+  o?: L10n[];
+  /** Index of the correct option (not for `order`). */
+  a?: number;
+  /** For `order`: the events in the CORRECT order. */
+  events?: L10n[];
+  e: L10n;
+  s: number[];
+};
+
+export type Person = {
+  id: string;
+  name: L10n;
+  relation: 'reception' | 'review' | 'editor' | 'supporter' | 'sceptic' | 'unknown';
+  text: L10n;
+  sourceIds: number[];
+  confidence: Confidence;
+};

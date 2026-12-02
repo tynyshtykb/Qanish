@@ -6,7 +6,8 @@ import tourJson from '../data/tour.json';
 import quizJson from '../data/quiz.json';
 import surveyJson from '../data/survey.json';
 import unverifiedJson from '../data/unverified.json';
-import type { Dispute, Place, QuizQuestion, Source, Survey, TimelineItem, TourStep, UnverifiedItem } from '../types';
+import peopleJson from '../data/people.json';
+import type { Dispute, Person, Place, QuizQ, Source, Survey, TimelineItem, TourStep, UnverifiedItem } from '../types';
 
 /** Route stops in expedition order. */
 export const PLACES: Place[] = (placesJson as unknown as Place[]).slice().sort((a, b) => a.order - b.order);
@@ -23,8 +24,9 @@ export const DISPUTE_BY_ID = new Map(DISPUTES.map((d) => [d.id, d]));
 
 export const TIMELINE = timelineJson as unknown as TimelineItem[];
 export const TOUR = tourJson as unknown as TourStep[];
-export const QUIZ = quizJson as unknown as QuizQuestion[];
+export const QUIZ = quizJson as unknown as QuizQ[];
 export const SURVEY_DEFAULT = surveyJson as unknown as Survey;
+export const PEOPLE = peopleJson as unknown as Person[];
 export const UNVERIFIED = unverifiedJson as unknown as UnverifiedItem[];
 
 /** Resolve a /public asset path so it works under any deploy sub-path. */

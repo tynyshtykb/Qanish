@@ -19,7 +19,9 @@ export default function BeforeAfterSlider() {
   const L = useL();
   const on = useApp((st) => st.thenNow);
   const swipe = useApp((st) => st.swipe);
-  const mode = useApp((st) => st.compareMode);
+  const gl = useApp((st) => st.glMap);
+  const storedMode = useApp((st) => st.compareMode);
+  const mode = gl ? 'fade' : storedMode;
   const setSwipe = useApp((st) => st.setSwipe);
   const setMode = useApp((st) => st.setCompareMode);
   const setThenNow = useApp((st) => st.setThenNow);
@@ -121,14 +123,14 @@ export default function BeforeAfterSlider() {
               <p>{t('thenNow.pick')}</p>
             )}
 
-            <div className={s.modes} role="group" aria-label={t('thenNow.mode')}>
+            {!gl && <div className={s.modes} role="group" aria-label={t('thenNow.mode')}>
               <button type="button" className="chip" aria-pressed={mode === 'swipe'} onClick={() => setMode('swipe')}>
                 {t('thenNow.swipe')}
               </button>
               <button type="button" className="chip" aria-pressed={mode === 'fade'} onClick={() => setMode('fade')}>
                 {t('thenNow.fade')}
               </button>
-            </div>
+            </div>}
             {mode === 'fade' && (
               <div className={s.fade}>
                 <span aria-hidden="true">{t('thenNow.then')}</span>

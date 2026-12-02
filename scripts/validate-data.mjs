@@ -21,6 +21,8 @@ const tour = load('src/data/tour.json');
 const quiz = load('src/data/quiz.json');
 const survey = load('src/data/survey.json');
 const unverified = load('src/data/unverified.json');
+const photos = load('src/data/photos.json');
+const people = load('src/data/people.json');
 const dict = { kk: load('src/i18n/kk.json'), en: load('src/i18n/en.json'), ru: load('src/i18n/ru.json') };
 
 const LANGS = ['kk', 'en', 'ru'];
@@ -75,11 +77,6 @@ for (const p of places) {
   if (!['confirmed', 'sources-differ', 'unverified'].includes(p.dateConfidence)) err(`${w}: bad dateConfidence`);
   const [lat, lng] = p.coords;
   if (!(lat > -90 && lat < 90 && lng > -180 && lng < 180)) err(`${w}: bad coords`);
-  if (p.image) {
-    for (const k of ['alt', 'caption']) checkL10n(p.image[k], `${w}.image.${k}`);
-    if (!p.image.author || !p.image.licence || !p.image.sourceUrl) err(`${w}.image: author, licence and sourceUrl are required`);
-    if (p.image.src && !/^https?:/.test(p.image.src) && !existsSync(join(root, 'public', p.image.src))) err(`${w}.image: file public/${p.image.src} not found`);
-  }
   if (p.archive) checkL10n(p.archive, `${w}.archive`);
   if (p.quote) { checkL10n(p.quote.text, `${w}.quote`); if (!sourceIds.has(p.quote.sourceId)) err(`${w}.quote: quote without a valid source`); }
 }
@@ -114,14 +111,50 @@ for (const s of tour) {
 }
 if (total < 60000 || total > 90000) err(`tour: total ${total / 1000}s, must be 60–90 s`);
 
-// --- quiz
-if (quiz.length < 6 || quiz.length > 8) err(`quiz: ${quiz.length} questions, need 6–8`);
+// --- photos: never without author + licence; files must exist
+const LICENSES = ['public-domain', 'cc-by', 'cc-by-sa', 'permission', 'own'];
+const photoIds = new Set();
+for (const ph of photos) {
+  const w = `photo ${ph.id}`;
+  if (photoIds.has(ph.id)) err(`${w}: duplicate id`);
+  photoIds.add(ph.id);
+  checkL10n(ph.title, `${w}.title`); checkL10n(ph.caption, `${w}.caption`);
+  if (!ph.author?.trim() || !ph.collection?.trim()) err(`${w}: author and collection are required`);
+  if (!LICENSES.includes(ph.license)) err(`${w}: licence "${ph.license}" is not allowed`);
+  if (ph.license === 'permission' && !ph.permissionNote) err(`${w}: licence "permission" needs permissionNote`);
+  if (!ph.sourceUrl && ph.license !== 'own') warn(`${w}: no sourceUrl`);
+  if (ph.file && !existsSync(join(root, 'public', ph.file))) err(`${w}: file public/${ph.file} not found`);
+  if (ph.placeId && !placeIds.has(ph.placeId)) err(`${w}: unknown place ${ph.placeId}`);
+}
+for (const p of places) if (!photos.some((ph) => ph.placeId === p.id)) warn(`place ${p.id}: no photo yet (placeholder is shown)`);
+
+// --- people (Moscow circle): never "friend"
+for (const pe of people) {
+  checkL10n(pe.name, `person ${pe.id}.name`); checkL10n(pe.text, `person ${pe.id}.text`); checkIds(pe.sourceIds, `person ${pe.id}`);
+  if (!['confirmed', 'sources-differ', 'unverified'].includes(pe.confidence)) err(`person ${pe.id}: bad confidence`);
+  for (const l of LANGS) if (/друг|дружб|friend|дос/i.test(pe.text[l].replace(/достық|дружба не подтвержд|friendship is confirmed|friendship is unverified/gi, ''))) warn(`person ${pe.id} (${l}): check the wording around "friend"`);
+}
+
+// --- quiz v2: bank of 30+, 3 easy / 4 medium / 3 hard per run, 4 options, sourced
+if (quiz.length < 30) err(`quiz: ${quiz.length} questions, need at least 30`);
+const tiers = { easy: 3, medium: 4, hard: 3 };
+for (const [tier, need] of Object.entries(tiers)) if (quiz.filter((q) => q.tier === tier).length < need + 2) err(`quiz: too few ${tier} questions for a varied run`);
 for (const q of quiz) {
-  checkL10n(q.question, `quiz ${q.id}`); checkL10n(q.explain, `quiz ${q.id}.explain`);
-  q.options.forEach((o, i) => checkL10n(o, `quiz ${q.id}.option${i}`));
-  if (!(q.correct >= 0 && q.correct < q.options.length)) err(`quiz ${q.id}: bad correct index`);
-  checkIds(q.sourceIds, `quiz ${q.id}`);
-  if (!q.sourceIds.length) err(`quiz ${q.id}: question must be based on a sourced fact`);
+  const w = `quiz ${q.id}`;
+  if (!tiers[q.tier]) err(`${w}: bad tier`);
+  if (!['fact', 'sources-differ', 'spot-unverified', 'order'].includes(q.type)) err(`${w}: bad type`);
+  checkL10n(q.q, `${w}.q`); checkL10n(q.e, `${w}.e`);
+  if (q.type === 'order') {
+    if (!q.events || q.events.length < 3) err(`${w}: order needs events`);
+    (q.events || []).forEach((e, i) => checkL10n(e, `${w}.event${i}`));
+  } else {
+    if (!q.o || q.o.length !== 4) err(`${w}: needs exactly 4 options`);
+    (q.o || []).forEach((o, i) => checkL10n(o, `${w}.option${i}`));
+    if (!(q.a >= 0 && q.a < (q.o || []).length)) err(`${w}: bad answer index`);
+  }
+  checkIds(q.s, w);
+  if (!q.s.length) err(`${w}: question must cite sources`);
+  if (q.tier !== 'hard' && q.type !== 'fact') err(`${w}: special question types belong in the hard tier`);
 }
 
 // --- survey (must ship without invented numbers unless the author fills them in)
@@ -152,4 +185,4 @@ if (errors.length) {
   console.error(`\nData validation failed: ${errors.length} error(s).`);
   process.exit(1);
 }
-console.log(`Data OK — ${places.length} places, ${sources.length} sources, ${timeline.length} milestones, ${quiz.length} quiz questions, tour ${total / 1000}s.`);
+console.log(`Data OK — ${places.length} places, ${photos.length} photos, ${sources.length} sources, ${timeline.length} milestones, ${quiz.length} quiz questions, tour ${total / 1000}s.`);

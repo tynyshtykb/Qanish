@@ -29,7 +29,8 @@
     "method": "Method",
     "youth": "For youth",
     "qr": "QR",
-    "menu": "Menu"
+    "menu": "Menu",
+    "photos": "Photos"
   },
   "controls": {
     "group": "Route controls",
@@ -43,7 +44,8 @@
   },
   "map": {
     "label": "Interactive map of Satbayev's expedition route",
-    "marker": "Stop {{n}}: {{name}}, {{year}}"
+    "marker": "Stop {{n}}: {{name}}, {{year}}",
+    "noWebgl": "WebGL is not available on this device, so the 3D map is off: a simple 2D map is shown instead. Try another browser or device."
   },
   "panel": {
     "label": "Story panel",
@@ -191,7 +193,6 @@
   },
   "quiz": {
     "title": "Are you a geologist?",
-    "lead": "{{count}} questions. Every answer is based on confirmed facts from the platform.",
     "start": "Start",
     "question": "Question {{n}} / {{total}}",
     "correct": "Correct!",
@@ -200,18 +201,55 @@
     "next": "Next question",
     "finish": "See the result",
     "result": "{{score}} / {{total}} correct",
-    "level1": "Young prospector",
-    "level2": "Field geologist",
-    "level3": "Chief geologist",
-    "levelText1": "Good start! Explore the map once more.",
-    "levelText2": "Great! You know Satbayev's route well.",
-    "levelText3": "Excellent! You are a true fact-finder.",
     "again": "Play again",
     "share": "Share",
     "download": "Download card (PNG)",
     "copied": "Text copied",
     "shareText": "I scored {{score}}/{{total}} in the “Are you a geologist?” quiz — “{{level}}”! Satbayev's Map:",
-    "options": "Answer options"
+    "leadHard": "10 questions: 3 easy, 4 medium, 3 hard. The bank holds {{bank}} questions — a new random set each run.",
+    "rule1": "Four options per question; no hints.",
+    "rule2": "You get one retry per run.",
+    "rule3": "Question types: a fact, “sources differ”, “spot the unverified claim”, and putting events in order.",
+    "rule4": "After each answer you get an explanation with sources [n].",
+    "timerOption": "Turn on a {{s}}-second timer per question",
+    "tier": {
+      "easy": "easy",
+      "medium": "medium",
+      "hard": "hard"
+    },
+    "type": {
+      "fact": "fact",
+      "sources-differ": "sources differ",
+      "spot-unverified": "spot the unverified",
+      "order": "put in order"
+    },
+    "rank": {
+      "r1": "Academician",
+      "r2": "Prospecting geologist",
+      "r3": "Lab assistant",
+      "r4": "Just setting out on the field road",
+      "t1": "Excellent! You know Satbayev’s path down to the evidence.",
+      "t2": "Good! You tell evidence apart well.",
+      "t3": "Not a bad start. Explore the map and the sources once more.",
+      "t4": "Don’t worry — the research has just begun. Start with the map."
+    },
+    "timer": "Timer",
+    "sec": "s",
+    "orderHint": "Drag the events, or use the ↑↓ buttons, to put them in order.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "check": "Check",
+    "correctRetry": "Correct! (on the retry)",
+    "timeUp": "Time is up.",
+    "retry": "Retry (once)",
+    "retryOffer": "You have one retry per run. The right answer stays hidden for now.",
+    "showAnswer": "Show the answer",
+    "reviewTitle": "Review of mistakes ({{n}})",
+    "noMistakes": "No mistakes — excellent!",
+    "yourAnswer": "Your answer",
+    "rightLabel": "Right answer",
+    "yourOrder": "The order was wrong",
+    "timedOut": "Time ran out"
   },
   "youth": {
     "title": "What can you do?",
@@ -278,5 +316,73 @@
     "notFound": "Page not found",
     "toMap": "Back to the map",
     "km": "km"
+  },
+  "scene": {
+    "back": "Back to map",
+    "breadcrumb": "Path",
+    "esc": "Esc — back to the map",
+    "enter": "Enter in 3D",
+    "enter2d": "Enter the place",
+    "noPhoto": "No freely licensed photo yet",
+    "satFailed": "The satellite picture could not be loaded"
+  },
+  "bus": {
+    "toggle": "Satbayev Bus",
+    "title": "Satbayev Bus",
+    "symbolic": "Symbolic route / school excursion",
+    "controls": "Bus controls",
+    "skip": "Skip",
+    "close": "Close",
+    "ready": "Ready to go",
+    "driving": "Driving",
+    "stopped": "At a stop",
+    "stops": "Stops",
+    "passengers": "Bus windows: boarded passenger cards",
+    "empty": "Empty window",
+    "hint": "This is a symbolic school-excursion route, not a historical vehicle. At every stop you dive into the place in 3D and its card “boards” the bus.",
+    "needs3d": "The bus route needs the 3D map (WebGL)."
+  },
+  "photo": {
+    "credit": "Photo: {{author}}, {{collection}}{{year}}. Licence: {{license}}",
+    "license": {
+      "public-domain": "Public domain",
+      "cc-by": "CC BY",
+      "cc-by-sa": "CC BY-SA",
+      "permission": "By permission",
+      "own": "Author’s own photo"
+    },
+    "author": "Author",
+    "collection": "Collection",
+    "year": "Year",
+    "licence": "Licence",
+    "permission": "Permission note",
+    "source": "Original",
+    "openSource": "Open the source",
+    "info": "About this photo",
+    "enlarge": "Enlarge",
+    "archive": "Archive",
+    "archiveHint": "Archive (sepia) filter",
+    "pending": "Photo awaiting permission",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "count": "{{count}} photos",
+    "creditsTitle": "Photo credits and licences",
+    "creditsLead": "Every photo is shown with its author, collection, link to the original and licence. A photo without an author or licence is never displayed.",
+    "usedIn": "Used in",
+    "missingTitle": "Photos still missing",
+    "missingLead": "No freely licensed photo has been found yet for these places (a placeholder is shown):",
+    "missingArchive": "Archive photos of the 1935 Zhezkazgan field trip — permission must be obtained from the archive"
+  },
+  "people": {
+    "title": "Moscow allies and interlocutors",
+    "note": "No personal friendship is confirmed in the sources; they show support and scientific contact. Each person carries a relationship-type badge and a confidence badge.",
+    "relation": {
+      "reception": "reception",
+      "review": "review",
+      "editor": "editor",
+      "supporter": "supporter",
+      "sceptic": "sceptic",
+      "unknown": "unknown"
+    }
   }
 }

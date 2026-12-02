@@ -9,11 +9,12 @@ export default defineConfig({
   plugins: [react()],
   build: {
     target: 'es2020',
-    chunkSizeWarningLimit: 700,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks: {
           leaflet: ['leaflet', 'react-leaflet'],
+          maplibre: ['maplibre-gl', 'react-map-gl/maplibre'],
           charts: ['recharts'],
           motion: ['framer-motion'],
         },

@@ -1,0 +1,10 @@
+.box { position: relative; width: 100%; aspect-ratio: 1000 / 640; max-height: 62vh; overflow: hidden; border-radius: var(--radius); border: 2px solid var(--altyn); background: #0f2f57; box-shadow: var(--shadow); touch-action: pan-y; }
+.layer { position: absolute; inset: 0; }
+.layer > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+.divider { position: absolute; top: 0; bottom: 0; width: 0; border-left: 3px solid var(--altyn); box-shadow: 0 0 0 1px rgba(15, 47, 87, 0.6); }
+.handle { position: absolute; top: 50%; left: -26px; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: var(--kok-dark); border: 3px solid var(--altyn); display: grid; place-items: center; cursor: ew-resize; touch-action: none; box-shadow: var(--shadow); }
+.handle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.icon { width: 36px; height: 36px; color: var(--altyn); }
+.tag { position: absolute; top: 10px; padding: 0.25rem 0.6rem; border-radius: var(--radius-s); background: rgba(15, 47, 87, 0.9); color: #f6efe0; font: 700 0.85rem var(--font-display); z-index: 2; }
+.tagThen { left: 10px; }
+.tagNow { right: 10px; }

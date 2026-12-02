@@ -1,86 +1,103 @@
-import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 import '../styles/map.css';
-import { useEffect, useState } from 'react';
-import L from 'leaflet';
-import { MapContainer, Marker, TileLayer, Tooltip, ZoomControl, useMap, useMapEvents } from 'react-leaflet';
+import { useEffect, useRef, useState } from 'react';
+import maplibregl, { type LngLatBoundsLike, type StyleSpecification } from 'maplibre-gl';
+import GLMap, { Marker, useMap } from 'react-map-gl/maplibre';
 import { useTranslation } from 'react-i18next';
 import { PLACES, PLACE_INDEX } from '../lib/data';
+import { startRouteEngine } from '../lib/engine';
+import { buildRoute } from '../lib/geo';
 import { prefersReducedMotion, useL } from '../lib/l10n';
 import { useApp, type CameraRequest } from '../store';
-import { placeMarkerHtml } from './ornaments';
-import RouteAnimation from './RouteAnimation';
+import { EXPEDITION_HTML, placeMarkerHtml } from './ornaments';
+import BusRoute from './BusRoute';
+import MapViewLeaflet from './MapViewLeaflet';
 
-export const ALL_BOUNDS = L.latLngBounds(PLACES.map((p) => p.coords));
-
-// OpenStreetMap standard tiles; the "historical" (sepia) and "night" looks are CSS filters (map.css).
 const OSM_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-export const ESRI_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-export const ESRI_ATTR =
-  'Imagery &copy; <a href="https://www.esri.com/">Esri</a> — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+const ESRI_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const ESRI_ATTR = 'Imagery &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community';
+const TERRAIN_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 
-type Variant = 'full' | 'mini';
+/** MapLibre zoom = Leaflet zoom − 1 (512 px vs 256 px tiles). */
+const ml = (z: number) => z - 1;
+
+const STYLE: StyleSpecification = {
+  version: 8,
+  sources: {
+    osm: { type: 'raster', tiles: [OSM_URL], tileSize: 256, maxzoom: 19, attribution: OSM_ATTR },
+    sat: { type: 'raster', tiles: [ESRI_URL], tileSize: 256, maxzoom: 18, attribution: ESRI_ATTR },
+  },
+  layers: [
+    { id: 'bg', type: 'background', paint: { 'background-color': '#efe4cd' } },
+    { id: 'osm', type: 'raster', source: 'osm' },
+    { id: 'sat', type: 'raster', source: 'sat', paint: { 'raster-opacity': 0 } },
+  ],
+};
+
+const THEME_PAINT = {
+  light: { 'raster-saturation': -0.45, 'raster-contrast': -0.08, 'raster-brightness-min': 0.04, 'raster-brightness-max': 1, 'raster-hue-rotate': 8 },
+  dark: { 'raster-saturation': -0.55, 'raster-contrast': 0.05, 'raster-brightness-min': 0, 'raster-brightness-max': 0.42, 'raster-hue-rotate': 190 },
+} as const;
+const ROUTE_COLORS = {
+  light: { line: '#b5532b', casing: '#f6efe0' },
+  dark: { line: '#e9a066', casing: '#0f2f57' },
+};
+
+export function webglSupported() {
+  try {
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 /* ---------------- markers ---------------- */
 
-const iconCache = new Map<string, L.DivIcon>();
-function placeIcon(n: number, big: boolean, cls: string) {
-  const key = `${n}|${big}|${cls}`;
-  let icon = iconCache.get(key);
-  if (!icon) {
-    icon = L.divIcon({
-      className: 'pm-wrap',
-      html: placeMarkerHtml(n, big, cls),
-      iconSize: big ? [48, 48] : [22, 22],
-      iconAnchor: big ? [24, 24] : [11, 11],
-    });
-    iconCache.set(key, icon);
-  }
-  return icon;
-}
-
-function PlaceMarkers() {
-  const map = useMap();
+function PlaceMarkers({ zoom }: { zoom: number }) {
   const { t } = useTranslation();
   const L10 = useL();
-  const [zoom, setZoom] = useState(() => map.getZoom());
-  useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
   const selectedId = useApp((s) => s.selectedId);
   const reached = useApp((s) => Math.floor(s.progress + 1e-6));
-  const goToStop = useApp((s) => s.goToStop);
-  const big = zoom >= 6;
-  const labels = zoom >= 8;
+  const enterPlace = useApp((s) => s.enterPlace);
+  const big = zoom >= 5;
+  const labels = zoom >= 7;
+  const size = big ? 48 : 22;
 
   return (
     <>
       {PLACES.map((p, i) => {
-        const selected = p.id === selectedId;
-        const cls = `${selected ? 'is-selected' : ''} ${i <= reached ? 'is-visited' : ''}`;
+        const cls = `${p.id === selectedId ? 'is-selected' : ''} ${i <= reached ? 'is-visited' : ''}`;
         const label = t('map.marker', { n: i + 1, name: L10(p.name), year: p.year ?? '' });
         return (
           <Marker
-            key={`${p.id}|${label}`}
-            position={p.coords}
-            icon={placeIcon(i + 1, big, cls)}
-            title={label}
-            keyboard
-            riseOnHover
-            zIndexOffset={selected ? 600 : 0}
-            eventHandlers={{
-              click: () => goToStop(i),
-              // Leaflet makes markers focusable (role="button") but Enter/Space do not click a div.
-              keypress: (e: L.LeafletKeyboardEvent) => {
-                const k = e.originalEvent.key;
-                if (k === 'Enter' || k === ' ') {
-                  e.originalEvent.preventDefault();
-                  goToStop(i);
-                }
-              },
+            key={p.id}
+            longitude={p.coords[1]}
+            latitude={p.coords[0]}
+            anchor="center"
+            style={{ zIndex: p.id === selectedId ? 5 : 1 }}
+            onClick={(e) => {
+              e.originalEvent.stopPropagation();
+              enterPlace(i);
             }}
           >
-            <Tooltip key={labels ? 'perm' : 'hover'} direction="top" offset={[0, big ? -22 : -10]} opacity={1} className="pm-tip" permanent={labels}>
-              {L10(p.name)}
-            </Tooltip>
+            <div
+              className="pm-wrap gl-pm"
+              role="button"
+              tabIndex={0}
+              aria-label={label}
+              title={label}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  enterPlace(i);
+                }
+              }}
+            >
+              <div style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: placeMarkerHtml(i + 1, big, cls) }} />
+              {labels && <span className="pm-label">{L10(p.name)}</span>}
+            </div>
           </Marker>
         );
       })}
@@ -88,11 +105,114 @@ function PlaceMarkers() {
   );
 }
 
+/* ---------------- expedition route (self-drawing line + compass) ---------------- */
+
+function GLRoute() {
+  const { current } = useMap();
+  const theme = useApp((s) => s.theme);
+
+  useEffect(() => {
+    const map = current?.getMap();
+    if (!map) return;
+    const route = buildRoute(PLACES.map((p) => p.coords));
+    const lngLat = (pts: [number, number][]) => pts.map(([la, ln]) => [ln, la]);
+    const feature = (coords: number[][]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: coords } });
+    const c = ROUTE_COLORS[useApp.getState().theme];
+
+    if (!map.getSource('route-planned')) {
+      map.addSource('route-planned', { type: 'geojson', data: feature(lngLat(route.latlngs)) });
+      map.addSource('route-drawn', { type: 'geojson', data: feature(lngLat(route.sliceAt(0))) });
+      map.addLayer({ id: 'route-planned', type: 'line', source: 'route-planned', paint: { 'line-color': c.line, 'line-opacity': 0.5, 'line-width': 2, 'line-dasharray': [0.5, 3] }, layout: { 'line-cap': 'round' } });
+      map.addLayer({ id: 'route-casing', type: 'line', source: 'route-drawn', paint: { 'line-color': c.casing, 'line-opacity': 0.9, 'line-width': 8 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+      map.addLayer({ id: 'route-drawn', type: 'line', source: 'route-drawn', paint: { 'line-color': c.line, 'line-width': 4 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+    }
+
+    const el = document.createElement('div');
+    el.className = 'exp-wrap';
+    el.style.cssText = 'width:44px;height:44px;pointer-events:none';
+    el.innerHTML = EXPEDITION_HTML;
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([route.latlngs[0][1], route.latlngs[0][0]]).addTo(map);
+
+    const render = (p: number) => {
+      const { latlng, bearing } = route.pointAt(p);
+      marker.setLngLat([latlng[1], latlng[0]]);
+      const rot = el.querySelector<SVGElement>('.exp-rot');
+      if (rot) rot.style.transform = `rotate(${bearing - map.getBearing()}deg)`;
+      (map.getSource('route-drawn') as maplibregl.GeoJSONSource | undefined)?.setData(feature(lngLat(route.sliceAt(p))));
+    };
+    render(useApp.getState().progress);
+    const unsub = useApp.subscribe((s, prev) => {
+      if (s.progress !== prev.progress) render(s.progress);
+    });
+    const onRotate = () => render(useApp.getState().progress);
+    map.on('rotate', onRotate);
+    const stop = startRouteEngine();
+    return () => {
+      stop();
+      unsub();
+      map.off('rotate', onRotate);
+      marker.remove();
+    };
+  }, [current]);
+
+  useEffect(() => {
+    const map = current?.getMap();
+    if (!map || !map.getLayer('route-drawn')) return;
+    const c = ROUTE_COLORS[theme];
+    map.setPaintProperty('route-planned', 'line-color', c.line);
+    map.setPaintProperty('route-drawn', 'line-color', c.line);
+    map.setPaintProperty('route-casing', 'line-color', c.casing);
+  }, [current, theme]);
+
+  return null;
+}
+
+/* ---------------- satellite crossfade (enter-place and Then → Now) ---------------- */
+
+function SatelliteFade() {
+  const { current } = useMap();
+  const theme = useApp((s) => s.theme);
+
+  useEffect(() => {
+    const map = current?.getMap();
+    if (!map) return;
+    const paint = THEME_PAINT[theme];
+    for (const [k, v] of Object.entries(paint)) map.setPaintProperty('osm', k, v);
+  }, [current, theme]);
+
+  useEffect(() => {
+    const map = current?.getMap();
+    if (!map) return;
+    let lastFull = false;
+    const apply = () => {
+      const s = useApp.getState();
+      const full = !!(s.entering || s.sceneId);
+      const target = full ? 1 : s.thenNow ? s.swipe : 0;
+      if (full !== lastFull) {
+        // slow, cinematic crossfade when a place is entered or left
+        map.setPaintProperty('sat', 'raster-opacity-transition', { duration: prefersReducedMotion() ? 0 : 2200, delay: 0 });
+        lastFull = full;
+      } else map.setPaintProperty('sat', 'raster-opacity-transition', { duration: prefersReducedMotion() ? 0 : 250, delay: 0 });
+      map.setPaintProperty('sat', 'raster-opacity', target);
+    };
+    apply();
+    return useApp.subscribe((s, prev) => {
+      if (s.entering !== prev.entering || s.sceneId !== prev.sceneId || s.thenNow !== prev.thenNow || s.swipe !== prev.swipe) apply();
+    });
+  }, [current]);
+
+  return null;
+}
+
 /* ---------------- camera ---------------- */
 
-/** Space taken by overlays at the bottom of the map (route controls, mobile sheet). */
-function bottomInset(variant: Variant) {
-  if (variant === 'mini') return 20;
+const ALL: LngLatBoundsLike = (() => {
+  const lngs = PLACES.map((p) => p.coords[1]);
+  const lats = PLACES.map((p) => p.coords[0]);
+  return [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+})();
+
+function bottomInset() {
   if (document.documentElement.getAttribute('data-tour') === 'on') return Math.round(window.innerHeight * 0.3);
   if (window.innerWidth < 768) {
     const sheet = useApp.getState().sheet;
@@ -102,132 +222,130 @@ function bottomInset(variant: Variant) {
   return 120;
 }
 
-function MapController({ variant }: { variant: Variant }) {
-  const map = useMap();
+function Camera() {
+  const { current } = useMap();
 
   useEffect(() => {
+    const map = current?.getMap();
+    if (!map) return;
     const run = (c: CameraRequest | null) => {
       if (!c) return;
       const reduced = prefersReducedMotion();
-      const bottom = bottomInset(variant);
-      const padTL = L.point(30, 30);
-      const padBR = L.point(30, bottom);
+      const bottom = bottomInset();
+      const dur = (ms: number) => (reduced ? 0 : ms);
       if (c.kind === 'all') {
-        const o = { paddingTopLeft: padTL, paddingBottomRight: padBR };
-        if (reduced) map.fitBounds(ALL_BOUNDS, { ...o, animate: false });
-        else map.flyToBounds(ALL_BOUNDS, { ...o, duration: 1.4 });
+        map.fitBounds(ALL, { padding: { top: 40, left: 40, right: 40, bottom }, pitch: 0, bearing: 0, duration: dur(1500) });
       } else if (c.kind === 'segment') {
-        const b = L.latLngBounds([PLACES[c.from].coords, PLACES[c.to].coords]);
-        const o = { paddingTopLeft: L.point(70, 70), paddingBottomRight: L.point(70, bottom + 40), maxZoom: 7 };
-        if (reduced) map.fitBounds(b, { ...o, animate: false });
-        else map.flyToBounds(b, { ...o, duration: 1.5 });
-      } else {
+        const a = PLACES[c.from].coords;
+        const b = PLACES[c.to].coords;
+        map.fitBounds([[Math.min(a[1], b[1]), Math.min(a[0], b[0])], [Math.max(a[1], b[1]), Math.max(a[0], b[0])]], {
+          padding: { top: 70, left: 70, right: 70, bottom: bottom + 40 }, maxZoom: ml(7), pitch: 0, bearing: 0, duration: dur(1500),
+        });
+      } else if (c.kind === 'place') {
         const p = PLACES[PLACE_INDEX.get(c.id) ?? 0];
-        const zoom = c.zoom ?? 7;
-        // shift the centre so the point sits in the visible area above bottom overlays
-        const pt = map.project(p.coords, zoom).add([0, bottom / 2 - 15]);
-        const center = map.unproject(pt, zoom);
-        if (reduced) map.setView(center, zoom, { animate: false });
-        else map.flyTo(center, zoom, { duration: 1.7, easeLinearity: 0.2 });
+        map.flyTo({ center: [p.coords[1], p.coords[0]], zoom: ml(c.zoom ?? 7), pitch: 0, bearing: 0, padding: { top: 0, left: 0, right: 0, bottom }, duration: dur(1800), essential: true });
+      } else if (c.kind === 'enter') {
+        // Signature move: dive into the place in 3D, crossfading to satellite on the way.
+        const p = PLACES[PLACE_INDEX.get(c.id) ?? 0];
+        const id = c.id;
+        map.once('moveend', () => useApp.getState()._sceneReady(id));
+        map.flyTo({ center: [p.coords[1], p.coords[0]], zoom: 13, pitch: 65, bearing: 20, padding: { top: 0, left: 0, right: 0, bottom: 0 }, duration: dur(3500), essential: true });
+        if (reduced) window.setTimeout(() => useApp.getState()._sceneReady(id), 60);
+      } else if (c.kind === 'exit') {
+        const p = PLACES[PLACE_INDEX.get(c.id) ?? 0];
+        map.flyTo({ center: [p.coords[1], p.coords[0]], zoom: ml(7.5), pitch: 0, bearing: 0, padding: { top: 0, left: 0, right: 0, bottom }, duration: dur(2600), essential: true });
       }
     };
     run(useApp.getState().camera);
     const unsub = useApp.subscribe((s, prev) => {
       if (s.camera !== prev.camera) run(s.camera);
     });
-    const ro = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+    const ro = new ResizeObserver(() => map.resize());
     ro.observe(map.getContainer());
     return () => {
       unsub();
       ro.disconnect();
     };
-  }, [map, variant]);
-
-  return null;
-}
-
-/* ---------------- Then → Now (satellite pane) ---------------- */
-
-/**
- * Adds Esri World Imagery in its own pane above the base map and clips it with
- * the swipe position (or fades it). The base map stays underneath, so the
- * left side shows the historical-style map and the right side the present day.
- */
-function ThenNowLayer() {
-  const map = useMap();
-  const on = useApp((s) => s.thenNow);
-
-  useEffect(() => {
-    if (!on) return;
-    const pane = map.getPane('now') ?? map.createPane('now');
-    pane.style.zIndex = '250';
-    pane.classList.add('leaflet-now-pane');
-    const layer = L.tileLayer(ESRI_URL, { pane: 'now', attribution: ESRI_ATTR, maxZoom: 18 }).addTo(map);
-
-    const update = () => {
-      const s = useApp.getState();
-      if (s.compareMode === 'swipe') {
-        const size = map.getSize();
-        const nw = map.containerPointToLayerPoint([0, 0]);
-        const se = map.containerPointToLayerPoint(size);
-        const x = nw.x + size.x * s.swipe;
-        pane.style.clip = `rect(${nw.y}px, ${se.x}px, ${se.y}px, ${x}px)`;
-        pane.style.opacity = '1';
-      } else {
-        pane.style.clip = 'auto';
-        pane.style.opacity = String(s.swipe);
-      }
-    };
-
-    // smooth crossfade in
-    pane.style.transition = 'opacity 0.8s ease';
-    pane.style.opacity = '0';
-    const fadeIn = requestAnimationFrame(() => requestAnimationFrame(update));
-    const stopTransition = window.setTimeout(() => (pane.style.transition = ''), 900);
-
-    map.on('move zoom resize', update);
-    const unsub = useApp.subscribe((s, prev) => {
-      if (s.swipe !== prev.swipe || s.compareMode !== prev.compareMode) update();
-    });
-
-    return () => {
-      cancelAnimationFrame(fadeIn);
-      window.clearTimeout(stopTransition);
-      unsub();
-      map.off('move zoom resize', update);
-      pane.style.transition = 'opacity 0.6s ease';
-      pane.style.opacity = '0';
-      window.setTimeout(() => {
-        layer.remove();
-        pane.style.clip = 'auto';
-        pane.style.transition = '';
-      }, 650);
-    };
-  }, [map, on]);
+  }, [current]);
 
   return null;
 }
 
 /* ---------------- view ---------------- */
 
-export default function MapView({ variant = 'full' }: { variant?: Variant }) {
+function GLView({ onFail }: { onFail: () => void }) {
+  const [ready, setReady] = useState(false);
+  const [zoom, setZoom] = useState(5);
+  const lastZoomBucket = useRef(5);
+
   return (
-    <MapContainer
-      bounds={ALL_BOUNDS}
-      boundsOptions={{ padding: [40, 40] }}
-      className={`map map--${variant}`}
-      zoomControl={false}
-      scrollWheelZoom={variant === 'full'}
-      minZoom={3}
-      maxZoom={18}
-      worldCopyJump
+    <GLMap
+      mapLib={maplibregl}
+      mapStyle={STYLE}
+      initialViewState={{ bounds: ALL, fitBoundsOptions: { padding: 40 } }}
+      maxPitch={80}
+      minZoom={2}
+      maxZoom={17}
+      style={{ position: 'absolute', inset: 0, background: 'var(--bg-deep)' }}
+      attributionControl
+      onLoad={(e) => {
+        const map = e.target;
+        // 3D terrain (free Terrarium DEM tiles), added after the style has loaded
+        if (!map.getSource('terrain')) {
+          map.addSource('terrain', { type: 'raster-dem', tiles: [TERRAIN_TILES], encoding: 'terrarium', tileSize: 256, maxzoom: 14 });
+        }
+        map.setTerrain({ source: 'terrain', exaggeration: 1.5 });
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
+        setZoom(map.getZoom());
+        setReady(true);
+      }}
+      onZoom={(e) => {
+        const b = Math.round(e.viewState.zoom);
+        if (b !== lastZoomBucket.current) {
+          lastZoomBucket.current = b;
+          setZoom(e.viewState.zoom);
+        }
+      }}
+      onError={(e) => {
+        const msg = String((e as { error?: Error }).error?.message ?? '');
+        if (/webgl/i.test(msg)) onFail();
+        else console.warn('[map]', msg);
+      }}
     >
-      <TileLayer url={OSM_URL} attribution={OSM_ATTR} maxZoom={19} className="tiles-base" />
-      <ZoomControl position="topleft" />
-      <RouteAnimation />
-      <PlaceMarkers />
-      <MapController variant={variant} />
-      {variant === 'full' && <ThenNowLayer />}
-    </MapContainer>
+      {ready && (
+        <>
+          <SatelliteFade />
+          <GLRoute />
+          <PlaceMarkers zoom={zoom} />
+          <BusRoute />
+          <Camera />
+        </>
+      )}
+    </GLMap>
   );
+}
+
+/** MapLibre 3D map; falls back to the 2D Leaflet map (with a clear message) when WebGL is unavailable. */
+export default function MapView() {
+  const { t } = useTranslation();
+  const setGl = useApp((s) => s.setGl);
+  const [failed, setFailed] = useState(false);
+  const [gl] = useState(() => webglSupported() && !/[?&]map=2d/.test(window.location.search + window.location.hash));
+  const ok = gl && !failed;
+
+  useEffect(() => {
+    setGl(ok);
+  }, [ok, setGl]);
+
+  if (!ok) {
+    return (
+      <>
+        <MapViewLeaflet variant="full" />
+        <div className="gl-banner" role="status">
+          {t('map.noWebgl')}
+        </div>
+      </>
+    );
+  }
+  return <GLView onFail={() => setFailed(true)} />;
 }

@@ -275,7 +275,107 @@
     "accessed": "2026-12-02"
   },
   {
+    "accessed": "2026-12-02",
     "id": 27,
+    "title": "Спаситель отечества",
+    "author": "Досмухамед Кшибеков",
+    "publisher": "Мысль (Казгазета), 29.11.2019",
+    "url": "https://mysl.kazgazeta.kz/news/spasitel-otechestva",
+    "type": "press",
+    "lang": "ru",
+    "note": {
+      "kk": "Газеттегі эссе; Обручевтің «Алтай» сөзі осында келтірілген, бірақ басқа дереккөзбен расталмаған.",
+      "en": "Newspaper essay; Obruchev’s “Altai” remark is quoted here but not confirmed by another source.",
+      "ru": "Газетное эссе; слова Обручева об Алтае приведены здесь, но другим источником не подтверждены."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 29,
+    "title": "[Review of books about K. I. Satpayev]",
+    "publisher": "Toraighyrov University (tou.edu.kz)",
+    "url": "https://tou.edu.kz/ru/?Itemid=1&id=3037&lang=rus&option=com_content&view=article",
+    "type": "academic",
+    "lang": "ru",
+    "note": {
+      "kk": "Атауы беттен табылмады — шартты (тік жақшада).",
+      "en": "No article headline on the page — descriptive title in square brackets.",
+      "ru": "На странице нет заголовка статьи — описательное название в квадратных скобках."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 30,
+    "title": "Реферат. Каныш Имантаевич Сатпаев",
+    "publisher": "altyn-orda.kz",
+    "url": "https://altyn-orda.kz/referat-kanysh-imantaevich-satpaev/",
+    "type": "press",
+    "lang": "ru",
+    "note": {
+      "kk": "Мектеп рефераты — сенімділігі төмен, тек салыстыру үшін.",
+      "en": "A school essay — low reliability, cross-check only.",
+      "ru": "Школьный реферат — невысокая надёжность, только для сверки."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 31,
+    "title": "Второе рождение Джезказгана",
+    "publisher": "novikovv.ru",
+    "url": "http://novikovv.ru/kanish-satpaev/vtoroe-rozhdenie-zhezkazgana",
+    "type": "press",
+    "lang": "ru",
+    "note": {
+      "kk": "Тексеру кезінде сайттың сертификаты қате болды — бет оқылмады.",
+      "en": "The site’s certificate failed during verification — page not read.",
+      "ru": "Во время проверки у сайта была ошибка сертификата — страница не прочитана."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 32,
+    "title": "Жезқазған-Ұлытау өңірінің кен орындары (кітап)",
+    "publisher": "Wikipedia (қазақша)",
+    "url": "https://kk.wikipedia.org/wiki/Жезқазған-Ұлытау_өңірінің_кен_орындары_(кітап)",
+    "type": "encyclopedia",
+    "lang": "kk",
+    "note": {
+      "kk": "2015 жылғы қысқа мақала; тек салыстыру үшін.",
+      "en": "A short 2015 stub; cross-check only.",
+      "ru": "Короткая заметка 2015 года; только для сверки."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 33,
+    "title": "Сборник конференции, посвящённой Сатпаеву (сканы)",
+    "publisher": "Buketov University (up.buketov.edu.kz)",
+    "url": "https://up.buketov.edu.kz/buketov/sbor/%D0%A1%D0%B1%D0%BE%D1%80%D0%BD%D0%B8%D0%BA%20%D0%BA%D0%BE%D0%BD%D1%84-%D0%B8%20%D0%A1%D0%B0%D1%82%D0%BF%D0%B0%D0%B5%D0%B2%D0%B0.pdf",
+    "type": "academic",
+    "lang": "ru",
+    "note": {
+      "kk": "Сапасыз скан; автоматты түрде оқылмады.",
+      "en": "Poor-quality scan; not read automatically.",
+      "ru": "Скан низкого качества; автоматически не читался."
+    }
+  },
+  {
+    "accessed": "2026-12-02",
+    "id": 34,
+    "title": "Каныш Сатпаев (кітап)",
+    "author": "Медеу Сарсекеев",
+    "publisher": "e-reading.club",
+    "url": "https://www.e-reading.club/bookreader.php/50726/Sarsekeev_-_Kanysh_Satpaev.html",
+    "type": "print",
+    "lang": "ru",
+    "note": {
+      "kk": "Кітаптың тек басы (≈6%) оқылды.",
+      "en": "Only the first ≈6% of the book was read.",
+      "ru": "Прочитано только начало книги (≈6%)."
+    }
+  },
+  {
+    "id": 35,
     "title": "Қаныш Сәтбаев (өмірбаяндық кітап); орыс тіліндегі нұсқасы: М. Сарсекеев, «Сатпаев» (ЖЗЛ сериясы)",
     "author": "Медеу Сәрсеке",
     "publisher": "Баспа басылым / Print edition",

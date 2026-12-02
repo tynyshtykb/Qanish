@@ -15,6 +15,7 @@ const QuizPage = lazy(() => import('./routes/QuizPage'));
 const MethodPage = lazy(() => import('./routes/MethodPage'));
 const YouthPage = lazy(() => import('./routes/YouthPage'));
 const QrPage = lazy(() => import('./routes/QrPage'));
+const PhotosPage = lazy(() => import('./routes/PhotosPage'));
 
 function NotFound() {
   const { t } = useTranslation();
@@ -62,6 +63,7 @@ function Shell() {
             <Route path="/method" element={<MethodPage />} />
             <Route path="/youth" element={<YouthPage />} />
             <Route path="/qr" element={<QrPage />} />
+            <Route path="/photos" element={<PhotosPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

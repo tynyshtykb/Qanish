@@ -4,6 +4,8 @@ import { LAST_STOP, PLACES, placeById } from './lib/data';
 export type CameraSpec =
   | { kind: 'place'; id: string; zoom?: number }
   | { kind: 'segment'; from: number; to: number }
+  | { kind: 'enter'; id: string }
+  | { kind: 'exit'; id: string }
   | { kind: 'all' };
 export type CameraRequest = CameraSpec & { nonce: number };
 
@@ -31,6 +33,20 @@ interface AppState {
   sourceFocus: number | null;
   tourActive: boolean;
   sheet: Sheet;
+  /** The immersive place scene that is open (after the 3D fly-in). */
+  sceneId: string | null;
+  /** A place the camera is currently flying into. */
+  entering: string | null;
+  /** true = MapLibre/WebGL map in use, false = 2D Leaflet fallback, null = not decided yet. */
+  glMap: boolean | null;
+  /** Symbolic bus excursion. */
+  busMode: boolean;
+  busPlaying: boolean;
+  busSpeed: number;
+  busKm: number;
+  busStop: number;
+  busState: 'idle' | 'driving' | 'stopped';
+  busPassengers: string[];
 
   toggleTheme(): void;
   select(id: string | null): void;
@@ -51,6 +67,16 @@ interface AppState {
   startTour(): void;
   stopTour(): void;
   setSheet(s: Sheet): void;
+  enterPlace(index: number): void;
+  exitScene(): void;
+  setGl(v: boolean): void;
+  _sceneReady(id: string): void;
+  setBusMode(on: boolean): void;
+  busPlay(): void;
+  busPause(): void;
+  busReset(): void;
+  busSetSpeed(v: number): void;
+  _bus(p: Partial<Pick<AppState, 'busKm' | 'busStop' | 'busState' | 'busPassengers' | 'busPlaying'>>): void;
   /** Engine-only setters (RouteAnimation). */
   _setProgress(p: number): void;
   _arrive(index: number): void;
@@ -79,6 +105,16 @@ export const useApp = create<AppState>()((set, get) => ({
   sourceFocus: null,
   tourActive: false,
   sheet: 'peek',
+  sceneId: null,
+  entering: null,
+  glMap: null,
+  busMode: false,
+  busPlaying: false,
+  busSpeed: 1,
+  busKm: 0,
+  busStop: 0,
+  busState: 'idle',
+  busPassengers: [],
 
   toggleTheme() {
     const theme: Theme = get().theme === 'dark' ? 'light' : 'dark';
@@ -173,6 +209,45 @@ export const useApp = create<AppState>()((set, get) => ({
 
   setSheet(sheet) {
     set({ sheet });
+  },
+
+  enterPlace(index) {
+    const i = Math.max(0, Math.min(LAST_STOP, Math.round(index)));
+    const id = PLACES[i].id;
+    set({ target: i, playing: false, selectedId: id, entering: id, sceneId: null, thenNow: false });
+    get().requestCamera({ kind: 'enter', id });
+  },
+  exitScene() {
+    const id = get().sceneId ?? get().entering ?? get().selectedId;
+    set({ sceneId: null, entering: null });
+    if (id) get().requestCamera({ kind: 'exit', id });
+  },
+  setGl(glMap) {
+    set({ glMap });
+  },
+  _sceneReady(id) {
+    if (get().entering === id) set({ sceneId: id, entering: null });
+  },
+
+  setBusMode(on) {
+    set({ busMode: on, busPlaying: false, thenNow: false, playing: false, ...(on ? {} : { busState: 'idle' as const }) });
+    if (!on) get().requestCamera({ kind: 'all' });
+  },
+  busPlay() {
+    set({ busPlaying: true });
+  },
+  busPause() {
+    set({ busPlaying: false });
+  },
+  busReset() {
+    set({ busPlaying: false, busKm: 0, busStop: 0, busState: 'idle', busPassengers: [], sceneId: null, entering: null });
+    get().requestCamera({ kind: 'all' });
+  },
+  busSetSpeed(busSpeed) {
+    set({ busSpeed });
+  },
+  _bus(p) {
+    set(p);
   },
 
   _setProgress(p) {

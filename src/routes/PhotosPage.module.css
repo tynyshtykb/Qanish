@@ -1,0 +1,9 @@
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.item { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; align-items: start; }
+.thumb { padding: 0; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; background: none; cursor: zoom-in; }
+.thumb img { width: 200px; height: 140px; object-fit: cover; display: block; }
+.name { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.cap { margin: 0 0 0.3rem; font-size: 0.9rem; }
+.credit { font-weight: 700; font-size: 0.85rem; margin: 0 0 0.3rem; }
+.h { margin-top: 2rem; }
+@media (max-width: 600px) { .item { grid-template-columns: 1fr; } .thumb img { width: 100%; height: auto; max-height: 220px; } }

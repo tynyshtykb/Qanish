@@ -1,0 +1,25 @@
+.root { position: fixed; inset: 0; z-index: 3000; display: flex; flex-direction: column; background: rgba(8, 14, 24, 0.94); color: #f6efe0; outline: none; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; }
+.count { font: 700 0.9rem var(--font-body); font-variant-numeric: tabular-nums; }
+.btns { display: flex; gap: 0.4rem; align-items: center; }
+.stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; }
+.stage img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; transition: transform 0.15s ease-out; }
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 64px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: rgba(15, 47, 87, 0.8);
+  color: #f6efe0;
+  cursor: pointer;
+}
+.nav svg { width: 28px; height: 28px; }
+.prev { left: 10px; }
+.next { right: 10px; }
+.cap { margin: 0; padding: 0.7rem 1.2rem 1rem; font-size: 0.85rem; line-height: 1.45; max-width: 1000px; margin-inline: auto; }
+.cap span { display: block; opacity: 0.85; }
+.cap a { color: #8dbdf5; }

@@ -1,10 +1,13 @@
 import { useRef, type PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import MapView from '../components/MapView';
+import PlaceScene from '../components/PlaceScene';
+import BusHud from '../components/BusHud';
 import PlacePanel from '../components/PlacePanel';
 import RouteControls from '../components/RouteControls';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
 import { CompassRose } from '../components/ornaments';
+import { BusIcon } from '../components/Bus';
 import { IconLayers } from '../components/icons';
 import { useApp, type Sheet } from '../store';
 import s from './MapPage.module.css';
@@ -17,6 +20,8 @@ export default function MapPage() {
   const setSheet = useApp((st) => st.setSheet);
   const thenNow = useApp((st) => st.thenNow);
   const setThenNow = useApp((st) => st.setThenNow);
+  const busMode = useApp((st) => st.busMode);
+  const setBusMode = useApp((st) => st.setBusMode);
   const panelRef = useRef<HTMLElement>(null);
   const drag = useRef<{ y: number; h: number; moved: boolean } | null>(null);
 
@@ -75,7 +80,7 @@ export default function MapPage() {
       </aside>
 
       <section className={s.mapArea} aria-label={t('map.label')}>
-        <MapView variant="full" />
+        <MapView />
         <CompassRose className={`${s.compass} hide-in-tour`} />
         <button
           type="button"
@@ -85,10 +90,17 @@ export default function MapPage() {
         >
           <IconLayers /> {t('thenNow.toggle')}
         </button>
-        <BeforeAfterSlider />
-        <div className={`${s.controls} hide-in-tour`}>
-          <RouteControls />
-        </div>
+        <button type="button" className={`btn ${s.busBtn} hide-in-tour`} aria-pressed={busMode} onClick={() => setBusMode(!busMode)}>
+          <BusIcon className={s.busIcon} /> {t('bus.toggle')}
+        </button>
+        {!busMode && <BeforeAfterSlider />}
+        {busMode && <BusHud />}
+        {!busMode && (
+          <div className={`${s.controls} hide-in-tour`}>
+            <RouteControls />
+          </div>
+        )}
+        <PlaceScene />
       </section>
     </div>
   );
