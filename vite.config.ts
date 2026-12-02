@@ -13,6 +13,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          // React in its own chunk so the vendor chunks never import it back from the entry (circular → "useContext of null")
+          react: ['react', 'react-dom', 'react/jsx-runtime', 'scheduler'],
           leaflet: ['leaflet', 'react-leaflet'],
           maplibre: ['maplibre-gl', 'react-map-gl/maplibre'],
           charts: ['recharts'],

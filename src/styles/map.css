@@ -173,5 +173,14 @@
   box-shadow: var(--shadow);
 }
 .bus-wrap { pointer-events: none; }
-.bus-body { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
+.bus-body { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); position: relative; }
+.bus-wrap[data-driving='1'] .bus-body { animation: bus-bump 0.18s linear infinite; }
+.bus-wrap[data-driving='1'] .bus-body::after {
+  content: ''; position: absolute; left: 50%; top: 100%; width: 22px; height: 60px; margin-left: -11px;
+  background: radial-gradient(ellipse at 50% 0, rgba(217, 164, 65, 0.55), rgba(217, 164, 65, 0) 70%);
+  animation: bus-dust 0.6s ease-out infinite;
+}
+@keyframes bus-bump { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0.8px, 1.2px); } }
+@keyframes bus-dust { from { opacity: 0.9; transform: scaleY(0.4); } to { opacity: 0; transform: scaleY(1.2); } }
+@media (prefers-reduced-motion: reduce) { .bus-wrap[data-driving='1'] .bus-body, .bus-wrap[data-driving='1'] .bus-body::after { animation: none; } }
 [data-tour='on'] .maplibregl-ctrl-top-left { display: none; }

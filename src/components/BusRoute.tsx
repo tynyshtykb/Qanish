@@ -7,7 +7,7 @@ import { prefersReducedMotion } from '../lib/l10n';
 import { useApp } from '../store';
 import { BUS_HTML } from './Bus';
 
-const BASE_KM_PER_S = 5.5;
+const BASE_KM_PER_S = 8;
 const LNGS = BUS_COORDS.map((c) => c[0]);
 const LATS = BUS_COORDS.map((c) => c[1]);
 
@@ -32,6 +32,16 @@ export default function BusRoute() {
         paint: { 'line-color': '#1f5fa8', 'line-width': 5, 'line-opacity': 0.75, 'line-dasharray': [1, 1.6] },
       });
     }
+    if (!map.getSource('bus-progress')) {
+      map.addSource('bus-progress', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [BUS_COORDS[0], BUS_COORDS[1]] } } });
+      map.addLayer({
+        id: 'bus-progress',
+        type: 'line',
+        source: 'bus-progress',
+        layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#d9a441', 'line-width': 6, 'line-opacity': 0.95 },
+      });
+    }
     const el = document.createElement('div');
     el.className = 'bus-wrap';
     el.innerHTML = BUS_HTML;
@@ -52,12 +62,24 @@ export default function BusRoute() {
     const place = (km: number, follow: boolean) => {
       const { lng, lat, heading } = busAt(km);
       marker.setLngLat([lng, lat]).setRotation(heading);
+      const prog = map.getSource('bus-progress') as maplibregl.GeoJSONSource | undefined;
+      if (prog && km > 0.05) {
+        const n = Math.max(2, Math.ceil((km / BUS_STOP_KM[BUS_STOP_KM.length - 1]) * (BUS_COORDS.length - 1)));
+        prog.setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [...BUS_COORDS.slice(0, n), [lng, lat]] } });
+      }
       if (follow) {
         let d = heading - camBearing;
         d = ((d + 540) % 360) - 180;
-        camBearing += d * 0.06; // smooth turns
-        map.jumpTo({ center: [lng, lat], bearing: camBearing });
+        camBearing += d * 0.05; // smooth turns
+        // the camera trails the bus (lerp), so the bus visibly travels across the screen
+        const c = map.getCenter();
+        const cLng = c.lng + (lng - c.lng) * 0.04;
+        const cLat = c.lat + (lat - c.lat) * 0.04;
+        const z = map.getZoom() + (10 - map.getZoom()) * 0.04;
+        const pt = map.getPitch() + (50 - map.getPitch()) * 0.04;
+        map.jumpTo({ center: [cLng, cLat], bearing: camBearing, zoom: z, pitch: pt });
       }
+      el.dataset.driving = follow ? '1' : '0';
     };
 
     const arrive = (i: number) => {
@@ -94,7 +116,6 @@ export default function BusRoute() {
             st._bus({ busState: 'driving' });
             camBearing = map.getBearing();
             following = true;
-            map.easeTo({ zoom: 11, pitch: 50, duration: 1400 });
           }
         }
       }, 700);
@@ -123,6 +144,7 @@ export default function BusRoute() {
       if (s.busMode !== prev.busMode) {
         el.style.display = s.busMode ? '' : 'none';
         map.setLayoutProperty('bus-route', 'visibility', s.busMode ? 'visible' : 'none');
+        map.setLayoutProperty('bus-progress', 'visibility', s.busMode ? 'visible' : 'none');
         if (s.busMode) {
           const p = busAt(s.busKm);
           marker.setLngLat([p.lng, p.lat]).setRotation(p.heading);
@@ -173,6 +195,8 @@ export default function BusRoute() {
       unsub();
       window.removeEventListener('satbayev:bus-skip', onSkip);
       marker.remove();
+      if (map.getLayer('bus-progress')) map.removeLayer('bus-progress');
+      if (map.getSource('bus-progress')) map.removeSource('bus-progress');
       if (map.getLayer('bus-route')) map.removeLayer('bus-route');
       if (map.getSource('bus-route')) map.removeSource('bus-route');
     };
