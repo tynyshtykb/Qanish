@@ -18,7 +18,13 @@ export const BUS_SVG = `<svg viewBox="0 0 40 84" width="34" height="72" aria-hid
   <rect x="11" y="76" width="18" height="3" rx="1.5" fill="#d9a441"/>
 </svg>`;
 
-export const BUS_HTML = `<div class="bus-body">${BUS_SVG}</div>`;
+/** A real 3D box bus (CSS 3D faces, 34 × 72 × 26): lies on the ground plane of the map and shows its sides when the camera is pitched. */
+export const BUS_HTML = `<div class="bus-body">
+  <div class="b3 b3-shadow"></div>
+  <div class="b3 b3-side b3-left"></div><div class="b3 b3-side b3-right"></div>
+  <div class="b3 b3-front"></div><div class="b3 b3-back"></div>
+  <div class="b3 b3-roof">${BUS_SVG}</div>
+</div>`;
 
 export function BusIcon({ className }: { className?: string }) {
   return <span className={className} aria-hidden="true" dangerouslySetInnerHTML={{ __html: BUS_SVG }} />;

@@ -173,14 +173,35 @@
   box-shadow: var(--shadow);
 }
 .bus-wrap { pointer-events: none; }
-.bus-body { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); position: relative; }
+.bus-wrap { width: 34px; height: 72px; transform-style: preserve-3d; }
+.bus-body { position: relative; width: 34px; height: 72px; transform-style: preserve-3d; }
+.b3 { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: visible; }
+.b3-shadow { width: 40px; height: 78px; left: -3px; top: -3px; border-radius: 12px; background: rgba(0, 0, 0, 0.38); filter: blur(4px); transform: translateZ(0.5px); }
+.b3-roof { width: 34px; height: 72px; transform: translateZ(26px); }
+.b3-roof svg { display: block; }
+.b3-side {
+  width: 72px; height: 26px; border-radius: 0;
+  background:
+    radial-gradient(circle at 12px 3px, #111 0 5px, transparent 5.6px),
+    radial-gradient(circle at 60px 3px, #111 0 5px, transparent 5.6px),
+    repeating-linear-gradient(90deg, #0f2f57 0 7px, #f2cf7f 7px 8px) 6px 13px / 60px 8px no-repeat,
+    linear-gradient(180deg, #17407a 0 9px, #1f5fa8 9px 12px, #1f5fa8 12px 100%);
+  border-bottom: 2px solid #d9a441;
+}
+.b3-left { transform: rotateZ(90deg) rotateX(90deg); }
+.b3-right { transform: translateX(34px) rotateZ(90deg) rotateX(90deg); filter: brightness(0.72); }
+.b3-front { width: 34px; height: 26px; transform: rotateX(90deg); background:
+  radial-gradient(circle at 6px 18px, #fff6c8 0 2.4px, transparent 3px), radial-gradient(circle at 28px 18px, #fff6c8 0 2.4px, transparent 3px),
+  linear-gradient(180deg, #111 0 4px, #0f2f57 4px 6px, #f2cf7f 6px 7px, #0f2f57 7px 12px, #1f5fa8 12px 100%); filter: brightness(0.9); }
+.b3-back { width: 34px; height: 26px; transform: translateY(72px) rotateX(90deg); background: linear-gradient(180deg, #111 0 4px, #1f5fa8 4px 100%); filter: brightness(0.6); }
+.bus-body { animation: none; }
 .bus-wrap[data-driving='1'] .bus-body { animation: bus-bump 0.18s linear infinite; }
 .bus-wrap[data-driving='1'] .bus-body::after {
   content: ''; position: absolute; left: 50%; top: 100%; width: 22px; height: 60px; margin-left: -11px;
   background: radial-gradient(ellipse at 50% 0, rgba(217, 164, 65, 0.55), rgba(217, 164, 65, 0) 70%);
   animation: bus-dust 0.6s ease-out infinite;
 }
-@keyframes bus-bump { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0.8px, 1.2px); } }
+@keyframes bus-bump { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0.5px, 0.8px, 0.9px); } }
 @keyframes bus-dust { from { opacity: 0.9; transform: scaleY(0.4); } to { opacity: 0; transform: scaleY(1.2); } }
 @media (prefers-reduced-motion: reduce) { .bus-wrap[data-driving='1'] .bus-body, .bus-wrap[data-driving='1'] .bus-body::after { animation: none; } }
 [data-tour='on'] .maplibregl-ctrl-top-left { display: none; }
