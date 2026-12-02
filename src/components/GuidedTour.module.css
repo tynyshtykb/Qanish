@@ -1,0 +1,57 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: linear-gradient(to bottom, rgba(15, 47, 87, 0.92), rgba(15, 47, 87, 0));
+  color: #f6efe0;
+}
+.brand { display: flex; align-items: center; gap: 0.5rem; font: 700 1.25rem var(--font-display); margin-right: auto; }
+.logo { width: 36px; height: 36px; color: var(--altyn); animation: spin 30s linear infinite; }
+.hint { font-size: 0.85rem; opacity: 0.85; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.box {
+  pointer-events: auto;
+  margin: 0 auto 2.2rem;
+  width: min(1200px, calc(100vw - 2rem));
+  padding: 1.3rem 1.6rem 1rem;
+  border-radius: var(--radius-l);
+  background: color-mix(in srgb, var(--kok-dark) 93%, transparent);
+  color: #f6efe0;
+  border: 2px solid var(--altyn);
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+}
+.head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.stamp { color: var(--altyn); font-size: clamp(1rem, 1.4vw, 1.4rem); }
+.place { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.4rem); color: #fff; }
+.text {
+  margin: 0;
+  font: 600 clamp(1.35rem, 2.7vw, 2.7rem) / 1.3 var(--font-display);
+  min-height: 2.6em;
+}
+.text :global(.cite--static) { color: var(--altyn); font-size: 0.5em; }
+
+.progress { display: flex; gap: 4px; margin: 1rem 0 0.8rem; }
+.progress > span { flex-basis: 0; height: 6px; border-radius: 3px; background: rgba(246, 239, 224, 0.25); overflow: hidden; }
+.progress > span > span { display: block; height: 100%; background: var(--altyn); transform-origin: left center; }
+
+.controls { display: flex; align-items: center; gap: 0.5rem; }
+.counter { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 0.9rem; opacity: 0.85; }
+
+@media (max-width: 767px) {
+  .hint { display: none; }
+  .box { margin-bottom: 1rem; padding: 0.9rem 1rem 0.8rem; }
+  .text { font-size: 1.15rem; }
+}

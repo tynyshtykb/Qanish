@@ -1,0 +1,578 @@
+[
+  {
+    "id": "tendik",
+    "order": 0,
+    "kind": "birthplace",
+    "name": {
+      "kk": "Баянауыл ауданы, Теңдік маңы",
+      "en": "Bayanaul district, near Tendik",
+      "ru": "Баянаульский район, близ Тендика"
+    },
+    "coords": [
+      50.65,
+      74.69
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 11,
+    "year": "1899",
+    "dateConfidence": "sources-differ",
+    "variants": [
+      "birth-day"
+    ],
+    "story": {
+      "kk": "Қаныш Имантайұлы Сәтбаев 1899 жылы сәуірде бұрынғы Семей облысының Павлодар уезінде — бүгінгі Павлодар облысының Баянауыл ауданында дүниеге келді [1][4][7]. Туған күні дереккөздерде әртүрлі: 11 сәуір [1] немесе 12 сәуір [4]. Ауылдың атауы да әртүрлі берілген: [4] бойынша — Ayryk, [25] бойынша — Павлодар уезіндегі № 4 ауыл; зерттеу кестесіндегі Теңдік ауылы тексерілген беттерде кездеспеді. Туған өлкесінде ол томскілік геолог Михаил Усовпен танысты, дәл осы кездесу оны геологияға бұрды [1][3].",
+      "en": "Kanysh Satbayev was born in April 1899 in the Pavlodar district of the former Semipalatinsk region — today’s Bayanaul district, Pavlodar region [1][4][7]. Sources give different birth days: 11 April [1] or 12 April [4]. The village is named differently too: “Ayryk” in [4], “aul No. 4 of Pavlodar uezd” in [25]; Tendik village, given in the research table, did not appear in the checked pages. In his home region he met the Tomsk geologist Mikhail Usov, and this meeting turned him to geology [1][3].",
+      "ru": "Каныш Имантаевич Сатпаев родился в апреле 1899 года в Павлодарском уезде бывшей Семипалатинской области — ныне Баянаульский район Павлодарской области [1][4][7]. День рождения в источниках указан по-разному: 11 апреля [1] или 12 апреля [4]. По-разному назван и аул: «Ayryk» в [4], «аул № 4 Павлодарского уезда» в [25]; село Тендик из исследовательской таблицы на проверенных страницах не встретилось. В родном краю он познакомился с томским геологом Михаилом Усовым — эта встреча привела его в геологию [1][3]."
+    },
+    "today": {
+      "kk": "Бүгін бұл — Павлодар облысы, Баянауыл ауданы [1][7]. Белгі шамамен қойылған: OpenStreetMap геокодері осы маңда Теңдік атауын және «Сәтбаев» деп аталатын ауылдық округті көрсетеді.",
+      "en": "Today this is Bayanaul district, Pavlodar region [1][7]. The marker is approximate: the OpenStreetMap geocoder shows the name Tendik and a rural district called “Satbayev” in this area.",
+      "ru": "Сегодня это Баянаульский район Павлодарской области [1][7]. Метка приблизительная: геокодер OpenStreetMap показывает здесь название Тендик и сельский округ «Сатпаев»."
+    },
+    "why": {
+      "kk": "Ұлы ғалымның жолы шағын ауылдан басталды. Бір кездесу — Усовпен танысу — оның бүкіл өмірін өзгертті. Сенің де қызығушылығың бір әңгімеден, бір кітаптан басталуы мүмкін.",
+      "en": "A great scientist's path began in a small village. One meeting — with Usov — changed his whole life. Your own interest may also start with a single conversation or a single book.",
+      "ru": "Путь великого учёного начался в небольшом ауле. Одна встреча — с Усовым — изменила всю его жизнь. Твой интерес тоже может начаться с одного разговора или одной книги."
+    },
+    "sourceIds": [
+      1,
+      3,
+      4,
+      7,
+      25
+    ],
+    "image": {
+      "src": "images/bayanaul-village.jpg",
+      "alt": {
+        "kk": "Баянауыл ауылының панорамасы: орман, көл және тастақ таулар",
+        "en": "Panorama of Bayanaul village with forest, a lake and rocky hills",
+        "ru": "Панорама села Баянаул: лес, озеро и скалистые сопки"
+      },
+      "caption": {
+        "kk": "Баянауыл ауылы — аудан орталығы (2017). Сәтбаевтың туған жері — Теңдік маңы — бұл суретке кірмейді.",
+        "en": "Bayanaul village, the district centre (2017). Satbayev's birthplace, the Tendik area, is not in this view.",
+        "ru": "Село Баянаул — районный центр (2017). Место рождения Сатпаева, окрестности Тендика, в кадр не попадает."
+      },
+      "author": "Coopypasted",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B5%D0%BB%D0%BE_%D0%91%D0%B0%D1%8F%D0%BD%D0%B0%D1%83%D0%BB.jpg"
+    }
+  },
+  {
+    "id": "tomsk",
+    "order": 1,
+    "kind": "study",
+    "name": {
+      "kk": "Томск технологиялық институты",
+      "en": "Tomsk Technological Institute",
+      "ru": "Томский технологический институт"
+    },
+    "coords": [
+      56.4563,
+      84.9484
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 15,
+    "year": "1921–1926",
+    "dateConfidence": "confirmed",
+    "story": {
+      "kk": "1921 жылы Сәтбаев Томск технологиялық институтына (қазіргі Томск политехникалық университеті) оқуға түсті [3][4][5][17]. 1926 жылы ол институтты тау-кен инженер-геологы мамандығы бойынша бітірді [3][4][5][17]. Осылайша ол осы саладағы тұңғыш қазақ маманы атанды [3][4][5][17].",
+      "en": "In 1921 Satbayev entered the Tomsk Technological Institute (now Tomsk Polytechnic University) [3][4][5][17]. In 1926 he graduated as a mining engineer-geologist [3][4][5][17]. He thus became the first Kazakh specialist of this kind [3][4][5][17].",
+      "ru": "В 1921 году Сатпаев поступил в Томский технологический институт (ныне Томский политехнический университет) [3][4][5][17]. В 1926 году он окончил его по специальности горный инженер-геолог [3][4][5][17]. Так он стал первым казахским специалистом в этой области [3][4][5][17]."
+    },
+    "today": {
+      "kk": "Бүгін бұл оқу орны — Томск политехникалық университеті [3][17]. Университет энциклопедиясында Сәтбаевқа арналған мақала бар [17].",
+      "en": "Today the institute is Tomsk Polytechnic University [3][17]. The university's encyclopedia has an article about Satbayev [17].",
+      "ru": "Сегодня это Томский политехнический университет [3][17]. В энциклопедии университета есть статья о Сатпаеве [17]."
+    },
+    "why": {
+      "kk": "Сәтбаев білім алу үшін алысқа аттанды. Бүгін жер туралы ғылымдарды Қазақстанда да оқуға болады — мысалы, Алматыдағы Сәтбаев университетінде [14][18].",
+      "en": "Satbayev travelled far to study. Today you can study earth sciences in Kazakhstan too — for example, at Satbayev University in Almaty [14][18].",
+      "ru": "Сатпаев уехал далеко, чтобы учиться. Сегодня науки о Земле можно изучать и в Казахстане — например, в Satbayev University в Алматы [14][18]."
+    },
+    "sourceIds": [
+      3,
+      4,
+      5,
+      14,
+      17,
+      18
+    ],
+    "image": {
+      "src": "images/tomsk-tpu.jpg",
+      "alt": {
+        "kk": "Кешкі жарықтағы үш қабатты классикалық ғимарат, алдында қар үйінділері мен шамдар",
+        "en": "Three-storey classical building lit up in the evening, with snowbanks and street lamps in front",
+        "ru": "Трёхэтажное классическое здание в вечерней подсветке, перед ним сугробы и фонари"
+      },
+      "caption": {
+        "kk": "Томск политехникалық университетінің бас корпусы, қысқы кеш (2011).",
+        "en": "Main building of Tomsk Polytechnic University on a winter evening (2011).",
+        "ru": "Главный корпус Томского политехнического университета зимним вечером (2011)."
+      },
+      "author": "Павел Андрющенко",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%A2%D0%9F%D0%A3_(%D0%A2%D0%BE%D0%BC%D1%81%D0%BA).jpg"
+    }
+  },
+  {
+    "id": "karsakpay",
+    "order": 2,
+    "kind": "work",
+    "name": {
+      "kk": "Қарсақпай",
+      "en": "Karsakpay",
+      "ru": "Карсакпай"
+    },
+    "coords": [
+      47.8356,
+      66.7247
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 14,
+    "year": "1926",
+    "dateConfidence": "sources-differ",
+    "variants": [
+      "karsakpay-start"
+    ],
+    "story": {
+      "kk": "Сәтбаев «Атбасарцветмет» трестінің Қарсақпайдағы мыс зауытына геолог болып жұмысқа келді: 1926 жылдың күзінде [3][5] немесе 1927 жылы [12] — дереккөздер әртүрлі. 1929 жылдан бастап ол Қарсақпай мыс комбинатының геологиялық барлау бөлімін басқарды [5][17][18][19]. Кейін бұл бөлім Жезқазған геологиялық барлау партиясы болып қайта құрылды [5][17][18][19].",
+      "en": "Satbayev came to work as a geologist at the Karsakpay copper works of the Atbasartsvetmet trust — in autumn 1926 [3][5] or in 1927 [12]; sources differ. From 1929 he headed the geological-exploration department of the Karsakpay copper combine [5][17][18][19]. The department was later reorganised into the Zhezkazgan geological-exploration party [5][17][18][19].",
+      "ru": "Сатпаев приехал геологом на Карсакпайский медный завод треста «Атбасарцветмет» — осенью 1926 года [3][5] или в 1927 году [12]: источники расходятся. С 1929 года он руководил геологоразведочным отделом Карсакпайского медного комбината [5][17][18][19]. Позже отдел был преобразован в Джезказганскую геологоразведочную партию [5][17][18][19]."
+    },
+    "today": {
+      "kk": "Бүгін Қарсақпай — ауыл-музей; оны геологиялық мұра нысаны ретінде ұсынады [19][24].",
+      "en": "Today Karsakpay is a village-museum proposed as a geoheritage site [19][24].",
+      "ru": "Сегодня Карсакпай — посёлок-музей, который предлагают как объект геологического наследия [19][24]."
+    },
+    "why": {
+      "kk": "Үлкен ашылулар кеңседен емес, даладан басталады. Сәтбаевтың далалық жұмысы осы шағын зауыт кентінен басталды.",
+      "en": "Big discoveries start in the field, not in an office. Satbayev's fieldwork began in this small factory settlement.",
+      "ru": "Большие открытия начинаются в поле, а не в кабинете. Полевая работа Сатпаева началась в этом небольшом заводском посёлке."
+    },
+    "sourceIds": [
+      3,
+      5,
+      12,
+      17,
+      18,
+      19,
+      24
+    ],
+    "image": {
+      "src": "images/karsakpay-station.jpg",
+      "alt": {
+        "kk": "Қарсақпай кенті: ескі зауыттың екі мұржасы, қираған ғимараттар және тау жыныстарының үйінділері",
+        "en": "Karsakpay settlement: two old factory chimneys, ruined buildings and rock dumps",
+        "ru": "Посёлок Карсакпай: две старые заводские трубы, разрушенные здания и отвалы породы"
+      },
+      "caption": {
+        "kk": "Қарсақпай кенті: ескі зауыт мұржалары мен қираған ғимараттар (Commons-та 2000 жыл деп белгіленген).",
+        "en": "Karsakpay settlement: old factory chimneys and ruined buildings (dated 2000 on Commons).",
+        "ru": "Посёлок Карсакпай: старые заводские трубы и разрушенные здания (на Commons датировано 2000 годом)."
+      },
+      "author": "Alexey83g",
+      "licence": "CC0 1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karsakpay_railway_station_Ulytau_Kazakhstan.jpg"
+    }
+  },
+  {
+    "id": "karaganda",
+    "order": 3,
+    "kind": "research",
+    "name": {
+      "kk": "Қарағанды көмір бассейні",
+      "en": "Karaganda coal basin",
+      "ru": "Карагандинский угольный бассейн"
+    },
+    "coords": [
+      49.8422,
+      73.1063
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 11,
+    "year": "1927–1928",
+    "dateConfidence": "confirmed",
+    "story": {
+      "kk": "1927–1928 жылдары Сәтбаев бірнеше өңір туралы ғылыми еңбектер жазды: Жезқазған, Қарсақпай, Атбасар және Спасск аудандары, Қарағанды көмір бассейні және Қаратаудың полиметалл кендері [7]. Картадағы бұл нүкте — сол зерттеу аудандарының бірі, Қарағанды көмір бассейні [7]. Белгі шамамен қойылған: экспедиция лагерлерінің нақты координаталары расталмаған.",
+      "en": "In 1927–1928 Satbayev wrote scientific works on several areas: the Zhezkazgan, Karsakpay, Atbasar and Spassk districts, the Karaganda coal basin and the Karatau polymetallic ores [7]. This point marks one of those research areas — the Karaganda coal basin [7]. The marker is approximate: exact coordinates of expedition camps are not confirmed.",
+      "ru": "В 1927–1928 годах Сатпаев написал научные работы о нескольких районах: Джезказганском, Карсакпайском, Атбасарском и Спасском, о Карагандинском угольном бассейне и полиметаллических рудах Каратау [7]. Эта точка — один из районов исследований, Карагандинский угольный бассейн [7]. Метка приблизительная: точные координаты экспедиционных лагерей не подтверждены."
+    },
+    "today": {
+      "kk": "Бүгін Қарағанды техникалық университеті (ҚарТУ) Сәтбаевтың өмірі мен еңбегі туралы материал жариялайды [12].",
+      "en": "Today Karaganda Technical University (KarTU) publishes material on Satbayev's life and work [12].",
+      "ru": "Сегодня Карагандинский технический университет (КарТУ) публикует материалы о жизни и работе Сатпаева [12]."
+    },
+    "why": {
+      "kk": "Сәтбаев бір кен орнымен шектелмей, мысты, көмірді және полиметалды қатар зерттеді. Жер қойнауын тұтас көру — бүгін де жүйелі ойлаудың үлгісі.",
+      "en": "Satbayev did not limit himself to one deposit: he studied copper, coal and polymetals side by side. Seeing the underground as a whole is still a model of systems thinking.",
+      "ru": "Сатпаев не ограничивался одним месторождением: он изучал медь, уголь и полиметаллы. Видеть недра целиком — пример системного мышления и сегодня."
+    },
+    "sourceIds": [
+      7,
+      12
+    ],
+    "image": {
+      "src": "images/karaganda-spoil-tips.jpg",
+      "alt": {
+        "kk": "Дала ортасындағы екі үлкен конус тәрізді қызғылт-қоңыр террикон, бұлтты аспан",
+        "en": "Two large cone-shaped reddish-brown spoil tips in the steppe under a cloudy sky",
+        "ru": "Два больших конусообразных красно-коричневых террикона в степи под облачным небом"
+      },
+      "caption": {
+        "kk": "Қарағанды маңындағы террикондар — тау жыныстарының үйінділері (2006).",
+        "en": "Spoil tips (slag heaps) near Karaganda (2006).",
+        "ru": "Терриконы под Карагандой (2006)."
+      },
+      "author": "Wassily",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Terril_Kg.JPG"
+    }
+  },
+  {
+    "id": "zhezkazgan",
+    "order": 4,
+    "kind": "deposit",
+    "name": {
+      "kk": "Жезқазған",
+      "en": "Zhezkazgan",
+      "ru": "Жезказган"
+    },
+    "coords": [
+      47.8043,
+      67.7146
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 12,
+    "year": "1928",
+    "dateConfidence": "confirmed",
+    "variants": [
+      "copper-2mt-year"
+    ],
+    "story": {
+      "kk": "1928 жылы Сәтбаев Жезқазған өңірінде мыстың бай қоры бар деген қорытындыға келіп, оны әлемдегі ең бай мыс провинцияларының бірі деп бағалады [1][6][18]. Кейін оның тобы Үлкен Жезқазғанда 2 миллион тоннадан астам мыс бар екенін дәлелдеді; бұған дейін қор 60 мың тонна деп есептелген [3][4]. Бұл қор дәлелденген уақыт дереккөздерде әртүрлі көрсетілген [3][4][5][18]. 1932 жылы оның алғашқы монографиясы — «Джезказганский медно-рудный район и его минеральные ресурсы» жарық көрді [4][18]. 1942 жылы ол КСРО Мемлекеттік (Сталиндік) сыйлығын алды [1][4][25]; [4] бойынша — II дәрежелі.",
+      "en": "In 1928 Satbayev concluded that the Zhezkazgan region holds rich copper reserves and assessed it as one of the richest copper provinces in the world [1][6][18]. His team later proved that Big Zhezkazgan holds more than 2 million tonnes of copper, where earlier estimates had been 60 thousand tonnes [3][4]. Sources give different dates for this proof [3][4][5][18]. In 1932 his first monograph, “The Zhezkazgan copper-ore district and its mineral resources”, was published [4][18]. In 1942 he received the USSR State (Stalin) Prize [1][4][25]; according to [4], of the second degree.",
+      "ru": "В 1928 году Сатпаев пришёл к выводу, что Джезказганский район богат медью, и оценил его как одну из богатейших медных провинций мира [1][6][18]. Позже его группа доказала, что запасы Большого Джезказгана превышают 2 млн тонн меди, тогда как раньше их оценивали в 60 тысяч тонн [3][4]. Время этого доказательства в источниках указано по-разному [3][4][5][18]. В 1932 году вышла его первая монография «Джезказганский медно-рудный район и его минеральные ресурсы» [4][18]. В 1942 году он получил Государственную (Сталинскую) премию СССР [1][4][25]; по данным [4] — II степени."
+    },
+    "today": {
+      "kk": "Бүгін Жезқазған — Қазақстанның өнеркәсіп және тарих орталықтарының бірі [9].",
+      "en": "Today Zhezkazgan is one of Kazakhstan's hubs of industry and history [9].",
+      "ru": "Сегодня Жезказган — один из центров промышленности и истории Казахстана [9]."
+    },
+    "why": {
+      "kk": "Ғалымның басты құралы — дәлел мен есеп. Сәтбаев өз болжамын сандармен дәлелдеп, оны қорғап шықты.",
+      "en": "A scientist's main tools are evidence and calculation. Satbayev backed his forecast with numbers and defended it.",
+      "ru": "Главные инструменты учёного — доказательства и расчёты. Сатпаев подкрепил свой прогноз цифрами и отстоял его."
+    },
+    "sourceIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      9,
+      18,
+      25
+    ],
+    "image": {
+      "src": "images/zhezkazgan.jpg",
+      "alt": {
+        "kk": "Күн батардағы «ЖЕЗҚАЗҒАН» жазуы бар қала белгісінің сұлбасы",
+        "en": "Silhouette of the “ЖЕЗҚАЗҒАН” city sign at sunset",
+        "ru": "Силуэт городского знака с надписью «ЖЕЗҚАЗҒАН» на закате"
+      },
+      "caption": {
+        "kk": "Жезқазған: қала атауы жазылған белгі, күн батарда.",
+        "en": "Zhezkazgan: the city-name sign at sunset.",
+        "ru": "Жезказган: знак с названием города на закате."
+      },
+      "author": "Almaz Tleuliev",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezkazgan_02.jpg"
+    },
+    "archive": {
+      "kk": "1935 жылғы Жезқазған далалық сапарының мұрағат фотосы (баспасөзде жарияланған, Орталық мемлекеттік мұрағат). Еркін лицензиясы жоқ — рұқсат алынғаннан кейін қосылады.",
+      "en": "Archive photo of the 1935 Zhezkazgan field trip (published in the press, Central State Archive). Not freely licensed — to be added once permission is obtained.",
+      "ru": "Архивное фото полевой поездки в Жезказган 1935 года (публиковалось в прессе, Центральный государственный архив). Свободной лицензии нет — будет добавлено после получения разрешения."
+    }
+  },
+  {
+    "id": "moscow",
+    "order": 5,
+    "kind": "event",
+    "name": {
+      "kk": "Мәскеу",
+      "en": "Moscow",
+      "ru": "Москва"
+    },
+    "coords": [
+      55.7505,
+      37.6175
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 13,
+    "year": "1930",
+    "dateConfidence": "confirmed",
+    "story": {
+      "kk": "1930 жылдың көктемінде Сәтбаев КСРО Халық шаруашылығы Жоғарғы Кеңесінің (ВСНХ) шешімімен келіспей, Мәскеуге аттанды [18]. Онда ол өз ұсыныстарын КСРО Мемлекеттік жоспарлау комитетінің (Госплан) басшысы Г. М. Кржижановскийдің алдында қорғады [1][18]. Жезқазған кенін қаржыландыруға қалай қол жеткізгені баспасөзде де сипатталған [6]. 1964 жылғы 31 қаңтарда Сәтбаев Мәскеуде қайтыс болды, Алматыда жерленді [3][4][7][25].",
+      "en": "In spring 1930, disagreeing with a decision of the USSR Supreme Council of the National Economy (VSNKh), Satbayev went to Moscow [18]. There he defended his proposals before G. M. Krzhizhanovsky, head of the USSR State Planning Committee (Gosplan) [1][18]. How he secured funding for the Zhezkazgan deposit is also described in the press [6]. Satbayev died in Moscow on 31 January 1964 and was buried in Almaty [3][4][7][25].",
+      "ru": "Весной 1930 года, не согласившись с решением Высшего совета народного хозяйства (ВСНХ) СССР, Сатпаев поехал в Москву [18]. Там он защищал свои предложения перед руководителем Госплана СССР Г. М. Кржижановским [1][18]. Как ему удалось добиться финансирования Джезказганского месторождения, рассказывает и пресса [6]. Сатпаев скончался в Москве 31 января 1964 года и похоронен в Алма-Ате [3][4][7][25]."
+    },
+    "today": {
+      "kk": "Бұл нүкте — орын емес, оқиға: Жезқазған жобасы осында қорғалды [18]. Белгі қала орталығында шамамен қойылған.",
+      "en": "This point marks an event rather than a site: the Zhezkazgan project was defended here [18]. The marker is placed approximately in the city centre.",
+      "ru": "Эта точка — не место, а событие: здесь защищался джезказганский проект [18]. Метка поставлена приблизительно в центре города."
+    },
+    "why": {
+      "kk": "Дәлеліңе сенсең, оны ең жоғары деңгейде де қорғауға болады — айқаймен емес, деректермен.",
+      "en": "If you trust your evidence, you can defend it at the highest level — with data, not volume.",
+      "ru": "Если ты уверен в своих доказательствах, их можно защищать на самом высоком уровне — фактами, а не громкостью."
+    },
+    "sourceIds": [
+      1,
+      3,
+      4,
+      6,
+      7,
+      18,
+      25
+    ]
+  },
+  {
+    "id": "ulytau",
+    "order": 6,
+    "kind": "heritage",
+    "name": {
+      "kk": "Ұлытау",
+      "en": "Ulytau",
+      "ru": "Улытау"
+    },
+    "coords": [
+      48.6536,
+      67.0069
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 12,
+    "year": "1934",
+    "dateConfidence": "confirmed",
+    "story": {
+      "kk": "1934 жылы Сәтбаев КСРО Ғылым академиясының сессиясында Жезқазған–Ұлытау өңірінің мысы, көмірі, темірі, марганеці және басқа пайдалы қазбалары туралы баяндама жасады [5]. Бүгін Ұлытау аумағында ұлттық тарихи-мәдени қорық бар: онда петроглифтер мен кесенелер сақталған [9][10]. Солардың бірі — Жезқазғаннан солтүстік-шығысқа қарай шамамен 50 км жердегі XIII ғасырдағы Жошы хан кесенесі [9][10]. Бұл ескерткіштер Сәтбаевтың ашқан жаңалықтары емес — олар өңірдің бүгінгі мұра қабатын көрсетеді.",
+      "en": "In 1934 Satbayev reported on the copper, coal, iron, manganese and other minerals of the Zhezkazgan–Ulytau district at a session of the USSR Academy of Sciences [5]. Today the Ulytau area has a national historical and cultural reserve with petroglyphs and mausoleums [9][10]. One of them is the 13th-century Zhoshy Khan mausoleum, about 50 km north-east of Zhezkazgan [9][10]. These monuments are not Satbayev's discoveries — they show the region's heritage layer today.",
+      "ru": "В 1934 году на сессии Академии наук СССР Сатпаев выступил с докладом о меди, угле, железе, марганце и других полезных ископаемых Джезказган-Улытауского района [5]. Сегодня в Улытау действует национальный историко-культурный заповедник с петроглифами и мавзолеями [9][10]. Один из них — мавзолей Жошы-хана XIII века примерно в 50 км к северо-востоку от Жезказгана [9][10]. Эти памятники — не открытия Сатпаева: они показывают сегодняшний слой наследия региона."
+    },
+    "today": {
+      "kk": "Қорықтың ресми сайтында сапарды жоспарлауға арналған ақпарат бар [10].",
+      "en": "The reserve's official website has information for planning a visit [10].",
+      "ru": "На официальном сайте заповедника есть информация для планирования поездки [10]."
+    },
+    "why": {
+      "kk": "Жер қойнауы мен тарих бір картада: кен байлығы мен мәдени мұра қатар тұр. Екеуін де сақтау — біздің міндетіміз.",
+      "en": "Mineral wealth and history share one map. Protecting both is our task.",
+      "ru": "Недра и история — на одной карте. Сохранить и то, и другое — наша задача."
+    },
+    "sourceIds": [
+      5,
+      9,
+      10
+    ],
+    "image": {
+      "src": "images/ulytau-mountains.jpg",
+      "alt": {
+        "kk": "Ұлытау таулары: тастақ жоталар мен кең дала, ашық көк аспан",
+        "en": "The Ulytau mountains: rocky ridges, wide steppe and a clear blue sky",
+        "ru": "Горы Улытау: скалистые хребты, широкая степь и ясное небо"
+      },
+      "caption": {
+        "kk": "Ұлытау таулары (2020).",
+        "en": "The Ulytau mountains (2020).",
+        "ru": "Горы Улытау (2020)."
+      },
+      "author": "Droppank",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D1%8B_%D0%A3%D0%BB%D1%8B%D1%82%D0%B0%D1%83_2.jpg"
+    }
+  },
+  {
+    "id": "zhezdy",
+    "order": 7,
+    "kind": "deposit",
+    "name": {
+      "kk": "Жезді",
+      "en": "Zhezdy",
+      "ru": "Жезды"
+    },
+    "coords": [
+      48.0673,
+      67.045
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 14,
+    "year": "1942",
+    "dateConfidence": "sources-differ",
+    "variants": [
+      "zhezdy-june12",
+      "zhezdy-share"
+    ],
+    "story": {
+      "kk": "Сәтбаев Жездідегі марганец қорының ізін алғаш рет 1928 жылы байқады [6][20]. Екінші дүниежүзілік соғыс жылдарында оның бастамасымен барланған Жезді марганец кеніші небәрі 38 күнде іске қосылды [20][21]. 1942 жылғы 12 маусым дереккөздерде әртүрлі сипатталады: құрылыстың басталған күні [20] немесе алғашқы марганец партиясы жөнелтілген күн [6]. Жезді ферромарганеці Магнитогор комбинатына жеткізілді [20]. Соғыс жылдарындағы КСРО марганеціндегі Жездінің үлесі туралы деректер де әртүрлі [20][22].",
+      "en": "Satbayev first noticed signs of manganese at Zhezdy in 1928 [6][20]. During the Second World War the Zhezdy manganese mine, explored on his initiative, was launched in just 38 days [20][21]. Sources describe 12 June 1942 differently: as the start of construction [20] or as the day the first batch of manganese was shipped [6]. Zhezdy ferromanganese was supplied to the Magnitogorsk combine [20]. Figures for Zhezdy’s share of Soviet manganese during the war also differ [20][22].",
+      "ru": "Признаки марганца в Жезды Сатпаев впервые заметил в 1928 году [6][20]. В годы Второй мировой войны Жездинский марганцевый рудник, разведанный по его инициативе, был запущен всего за 38 дней [20][21]. Дату 12 июня 1942 года источники описывают по-разному: как начало строительства [20] или как отправку первой партии марганца [6]. Жездинский ферромарганец поставлялся на Магнитогорский комбинат [20]. Данные о доле Жезды в марганце СССР в годы войны тоже расходятся [20][22]."
+    },
+    "today": {
+      "kk": "Бүгін Жезді кентінде Мәкен Төрегелдин атындағы тау кен және балқыту ісі тарихы музейі жұмыс істейді [19][21][24].",
+      "en": "Today the settlement of Zhezdy has the Maken Toregeldin Museum of the History of Mining and Smelting [19][21][24].",
+      "ru": "Сегодня в посёлке Жезды работает Музей истории горного и плавильного дела имени Макена Торегельдина [19][21][24]."
+    },
+    "why": {
+      "kk": "Жездінің марганеці майданға жетті [21]. Геологиялық барлау кейде бүкіл елдің тағдырына әсер етеді.",
+      "en": "Zhezdy's manganese reached the front [21]. Sometimes geological exploration affects the fate of a whole country.",
+      "ru": "Марганец Жезды дошёл до фронта [21]. Иногда геологоразведка влияет на судьбу всей страны."
+    },
+    "sourceIds": [
+      6,
+      19,
+      20,
+      21,
+      22,
+      24
+    ],
+    "image": {
+      "src": "images/zhezdy.jpg",
+      "alt": {
+        "kk": "Алдыңғы жақта қызғылт жартас, сол жақта су, артта көпқабатты үйлер",
+        "en": "A reddish rock in the foreground, water on the left and apartment blocks behind",
+        "ru": "Красноватая скала на переднем плане, слева вода, за ней многоэтажные дома"
+      },
+      "caption": {
+        "kk": "Жезді кенті: жартас, су және тұрғын үйлер (2008; Commons сипаттамасы — «Jezdi»).",
+        "en": "Zhezdy settlement: a rocky outcrop, water and houses (2008; Commons description: “Jezdi”).",
+        "ru": "Посёлок Жезды: скала, вода и дома (2008; описание на Commons — «Jezdi»)."
+      },
+      "author": "Jezdy (Wikimedia Commons user)",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jezdi2.jpg"
+    }
+  },
+  {
+    "id": "almaty",
+    "order": 8,
+    "kind": "science",
+    "name": {
+      "kk": "Алматы — Ғылым академиясы",
+      "en": "Almaty — Academy of Sciences",
+      "ru": "Алматы — Академия наук"
+    },
+    "coords": [
+      43.24,
+      76.95
+    ],
+    "coordsApproximate": true,
+    "nowZoom": 14,
+    "year": "1946",
+    "dateConfidence": "confirmed",
+    "story": {
+      "kk": "Сәтбаев Алматыдағы Геология ғылымдары институтының директоры болды [1][4]. 1946 жылғы 3 маусымда ол Қазақ КСР Ғылым академиясының тұңғыш президенті болып сайланды, ал сол жылы КСРО Ғылым академиясының академигі атанды [3][25]. 1958 жылы оның басшылығымен геологтар тобы Орталық Қазақстанның болжамдық металлогениялық карталары үшін Лениндік сыйлық алды [1][12][25]. Алматыдағы Сәтбаевтың мемориалдық музейі 1989 жылы ашылған; 2009 жылдан бері ол Ғылым академиясының ғимаратында, онда ғалымның жұмыс кабинеті қалпына келтірілген [8].",
+      "en": "Satbayev was director of the Institute of Geological Sciences in Almaty [1][4]. On 3 June 1946 he was elected the first President of the Academy of Sciences of the Kazakh SSR, and the same year he became an academician of the USSR Academy of Sciences [3][25]. In 1958 a group of geologists led by him received the Lenin Prize for the forecast metallogenic maps of Central Kazakhstan [1][12][25]. The Satbayev Memorial Museum in Almaty opened in 1989; since 2009 it has been in the Academy of Sciences building, with his study recreated [8].",
+      "ru": "Сатпаев был директором Института геологических наук в Алма-Ате [1][4]. 3 июня 1946 года он был избран первым президентом Академии наук Казахской ССР, а в том же году стал академиком АН СССР [3][25]. В 1958 году группа геологов во главе с ним получила Ленинскую премию за прогнозные металлогенические карты Центрального Казахстана [1][12][25]. Мемориальный музей Сатпаева в Алматы открылся в 1989 году; с 2009 года он находится в здании Академии наук, где воссоздан рабочий кабинет учёного [8]."
+    },
+    "today": {
+      "kk": "Бүгін Алматыда Сәтбаевтың мемориалдық музейі [8] және оның есімімен аталған Сәтбаев университеті бар [14][18].",
+      "en": "Today Almaty has the Satbayev Memorial Museum [8] and Satbayev University, which bears his name [14][18].",
+      "ru": "Сегодня в Алматы работают Мемориальный музей Сатпаева [8] и Satbayev University, носящий его имя [14][18]."
+    },
+    "why": {
+      "kk": "Болжамдық карта тек бар нәрсені емес, болуы мүмкін нәрсені де көрсетеді. Бұл — ғылымның болашаққа қарауы.",
+      "en": "A forecast map shows not only what is there, but what may be there. That is science looking into the future.",
+      "ru": "Прогнозная карта показывает не только то, что есть, но и то, что может быть. Это взгляд науки в будущее."
+    },
+    "sourceIds": [
+      1,
+      3,
+      4,
+      8,
+      12,
+      14,
+      18,
+      25
+    ],
+    "image": {
+      "src": "images/satbayev-1946.jpg",
+      "alt": {
+        "kk": "Қаныш Сәтбаевтың портреті, газет беті: костюм, галстук, астында «К. И. САТПАЕВ» деген жазу",
+        "en": "Newspaper portrait of Kanysh Satbayev in a suit and tie, captioned “К. И. САТПАЕВ”",
+        "ru": "Газетный портрет Каныша Сатпаева в костюме и галстуке с подписью «К. И. САТПАЕВ»"
+      },
+      "caption": {
+        "kk": "Қ. И. Сәтбаев. «Казахстанская правда» газеті, 1946 жылғы 18 қаңтар, 3-бет.",
+        "en": "K. I. Satbayev. Kazakhstanskaya Pravda newspaper, 18 January 1946, page 3.",
+        "ru": "К. И. Сатпаев. Газета «Казахстанская правда», 18 января 1946 года, с. 3."
+      },
+      "author": "Unknown author / Белгісіз автор",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanysh_Satpayev_from_Kazakhstanskaya_Pravda_18_January_1946.jpg"
+    },
+    "tick": "1946"
+  },
+  {
+    "id": "satbayev",
+    "order": 9,
+    "kind": "city",
+    "name": {
+      "kk": "Сәтбаев қаласы",
+      "en": "Satbayev (city)",
+      "ru": "Город Сатпаев"
+    },
+    "coords": [
+      47.9,
+      67.53
+    ],
+    "coordsApproximate": false,
+    "nowZoom": 13,
+    "year": "1954 / 1990",
+    "dateConfidence": "unverified",
+    "story": {
+      "kk": "Сәтбаев қаласы 1954 жылы Жезқазған кеншілері үшін негізделген [23]. 1956 жылы ол Никольский деп аталды, ал 1990 жылы Қаныш Сәтбаевтың есімі берілді [23]. Қала Ұлытау облысында орналасқан [9][23]. Бұл даталар әзірге бір ғана энциклопедиялық дереккөзге сүйенеді, сондықтан оларды екінші дереккөзбен тексеру қажет.",
+      "en": "Satbayev city was founded in 1954 for the Zhezkazgan miners [23]. In 1956 it was named Nikolsky, and in 1990 it was renamed after Kanysh Satbayev [23]. The city lies in the Ulytau region [9][23]. These dates currently rest on a single encyclopedic source, so they still need a second source.",
+      "ru": "Город Сатпаев основан в 1954 году для горняков Джезказгана [23]. В 1956 году он получил название Никольский, а в 1990 году был переименован в честь Каныша Сатпаева [23]. Город находится в Улытауской области [9][23]. Пока эти даты опираются на один энциклопедический источник, поэтому их нужно сверить со вторым."
+    },
+    "today": {
+      "kk": "Бүгін бұл — Ұлытау облысындағы, ғалымның есімін алып жүрген кеншілер қаласы [23].",
+      "en": "Today it is a miners' city in the Ulytau region that bears the scientist's name [23].",
+      "ru": "Сегодня это город горняков в Улытауской области, носящий имя учёного [23]."
+    },
+    "why": {
+      "kk": "Ғалымның есімі қала атауында өмір сүреді. Ғылым тек кітапта емес, адамдар тұратын жерде де бар.",
+      "en": "The scientist's name lives on in a city's name. Science lives not only in books but where people live.",
+      "ru": "Имя учёного живёт в названии города. Наука — не только в книгах, но и там, где живут люди."
+    },
+    "sourceIds": [
+      9,
+      23
+    ],
+    "image": {
+      "src": "images/satbayev-city-library.jpg",
+      "alt": {
+        "kk": "Сәтбаев қаласындағы көпқабатты үйдің бірінші қабатындағы кітапхана, алдында жас ағаштар",
+        "en": "Library on the ground floor of an apartment block in Satbayev city, with young trees in front",
+        "ru": "Библиотека на первом этаже многоэтажного дома в городе Сатпаев, перед ней молодые деревья"
+      },
+      "caption": {
+        "kk": "Сәтбаев қаласының орталықтандырылған кітапханасы (2012).",
+        "en": "Central library system of Satbayev city (2012).",
+        "ru": "Централизованная библиотека города Сатпаев (2012)."
+      },
+      "author": "Elmira satpaev",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A1%D3%99%D1%82%D0%B1%D0%B0%D0%B5%D0%B2_%D2%9B%D0%B0%D0%BB%D0%B0%D1%81%D1%8B%D0%BD%D1%8B%D2%A3_%D0%BE%D1%80%D1%82%D0%B0%D0%BB%D1%8B%D2%9B%D1%82%D0%B0%D0%BD%D0%B4%D1%8B%D1%80%D1%8B%D0%BB%D2%93%D0%B0%D0%BD_%D0%BA%D1%96%D1%82%D0%B0%D0%BF%D1%85%D0%B0%D0%BD%D0%B0%D1%81%D1%8B.JPG"
+    },
+    "tick": "1990"
+  }
+]

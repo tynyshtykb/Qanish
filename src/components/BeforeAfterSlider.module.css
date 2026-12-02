@@ -1,0 +1,85 @@
+.root { position: absolute; inset: 0; z-index: 1050; pointer-events: none; }
+
+.overlay { position: absolute; inset: 0; pointer-events: none; }
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 3px solid var(--altyn);
+  box-shadow: 0 0 0 1px rgba(15, 47, 87, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.handle {
+  position: absolute;
+  top: 50%;
+  left: -27px;
+  width: 54px;
+  height: 54px;
+  margin-top: -27px;
+  border-radius: 50%;
+  background: var(--kok-dark);
+  border: 3px solid var(--altyn);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  box-shadow: var(--shadow);
+}
+.handle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.handleIcon { width: 38px; height: 38px; color: var(--altyn); }
+.side {
+  position: absolute;
+  top: calc(50% + 40px);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-s);
+  background: var(--kok-dark);
+  color: #f6efe0;
+  font: 700 0.95rem/1.15 var(--font-display);
+  white-space: nowrap;
+  box-shadow: var(--shadow-s);
+}
+.side small { display: block; font: 500 0.7rem var(--font-body); opacity: 0.85; }
+.side[data-side='then'] { right: 12px; text-align: right; }
+.side[data-side='now'] { left: 12px; }
+
+.card {
+  position: absolute;
+  top: 70px;
+  right: 14px;
+  width: min(360px, calc(100% - 28px));
+  max-height: calc(100% - 200px);
+  overflow-y: auto;
+  pointer-events: auto;
+  padding: 0.9rem 1rem;
+}
+.cardHead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cardHead h2 { font-size: 1.1rem; margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+.cardHead h2 svg { width: 1.1em; height: 1.1em; color: var(--biruza); }
+.select {
+  width: 100%;
+  min-height: 44px;
+  margin: 0.6rem 0;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--text);
+  font: 600 0.95rem var(--font-body);
+}
+.today p { margin-bottom: 0.5rem; }
+.coords { display: flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--text-muted); }
+.coords svg { width: 1em; height: 1em; }
+.modes { display: flex; gap: 0.35rem; margin: 0.4rem 0; }
+.fade { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 600; }
+.fade input { flex: 1; accent-color: var(--altyn); min-height: 32px; }
+.imagery { font-size: 0.72rem; color: var(--text-muted); margin: 0.4rem 0 0; }
+
+@media (max-width: 767px) {
+  .card { top: 10px; left: 10px; right: 10px; width: auto; max-height: 38%; padding: 0.7rem 0.8rem; }
+  .handle { top: 62%; }
+  .side { top: calc(62% + 40px); }
+}

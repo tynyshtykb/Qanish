@@ -1,0 +1,39 @@
+.wrap { padding: 1.3rem 1.4rem; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.head h2 { margin: 0; }
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  border: 1.5px dashed var(--ken);
+  color: var(--accent-2);
+  font: 700 0.78rem var(--font-body);
+}
+.figure { margin: 0.6rem 0 1rem; }
+.legend { display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+.legend > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.empty {
+  margin: 1rem 0;
+  padding: 1.2rem;
+  text-align: center;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+.tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow-s);
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.tooltip p { margin: 0.1rem 0; display: flex; align-items: center; gap: 0.35rem; }
+.ttLabel { font-weight: 700; max-width: 260px; }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.num { width: 6.5rem; min-height: 38px !important; }
+.meta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.8rem 0; }
+.meta label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.9rem 0 0.4rem; }

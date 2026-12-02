@@ -1,0 +1,39 @@
+.rules {
+  counter-reset: r;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.rules li {
+  counter-increment: r;
+  position: relative;
+  padding: 0.6rem 0.8rem 0.6rem 3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+}
+.rules li::before {
+  content: counter(r);
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--kok);
+  color: #fff;
+  font: 800 0.8rem var(--font-body);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.legend { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.5rem; }
+.legend li { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.variants { margin: 0; padding-left: 1.1rem; }
+.note { font-size: 0.8rem; color: var(--text-muted); font-style: italic; margin: 0.4rem 0 0; }
+.spaced { margin-top: 2rem; }
+.unverified { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.unverified p:last-child { margin-bottom: 0; }
+.uTopic { font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }

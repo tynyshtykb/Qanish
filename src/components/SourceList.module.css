@@ -1,0 +1,59 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.item {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin: 90px;
+}
+.item:focus { outline: none; }
+.item:focus-visible { outline: 3px solid var(--focus); }
+.highlight {
+  border-color: var(--altyn);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--altyn) 45%, transparent);
+  animation: flash 1.6s var(--ease) 1;
+}
+@keyframes flash {
+  0% { background: color-mix(in srgb, var(--altyn) 45%, var(--surface)); }
+  100% { background: var(--surface); }
+}
+.num {
+  font: 700 1.05rem/1.4 var(--font-display);
+  color: var(--gold-text);
+}
+.body p { margin: 0 0 0.25rem; }
+.title { font-weight: 650; line-height: 1.35; }
+.title a { color: var(--text); text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.title a:hover { color: var(--accent); }
+.ext { width: 0.85em; height: 0.85em; margin-left: 0.3em; vertical-align: -0.05em; color: var(--accent); }
+.meta { font-size: 0.88rem; color: var(--text-muted); }
+.host { opacity: 0.85; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--text-muted); align-items: center; }
+.type {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--kok);
+}
+.t_academic { background: #1f5fa8; }
+.t_state { background: #0f6b63; }
+.t_museum { background: #7a4d14; }
+.t_press { background: #6b4a7a; }
+.t_encyclopedia { background: #5e5e5e; }
+.t_print { background: #8a3b1b; }
+.note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+}

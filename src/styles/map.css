@@ -1,0 +1,132 @@
+/* Global styles for Leaflet-rendered elements (divIcons, SVG route, panes). */
+
+.map {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  font-family: var(--font-body);
+}
+.leaflet-container { font: inherit; }
+.leaflet-container:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+/* "Then" base map (OpenStreetMap): parchment / expedition-journal look by day,
+   inverted blue "night steppe" by night. The satellite pane is not filtered. */
+[data-theme='light'] .tiles-base {
+  filter: sepia(0.62) saturate(0.7) hue-rotate(-6deg) contrast(0.92) brightness(1.03);
+}
+[data-theme='dark'] .tiles-base {
+  filter: invert(0.92) hue-rotate(190deg) saturate(0.55) brightness(0.88) contrast(1.05);
+}
+
+/* Projector / tour mode: keep only the map and the captions. */
+[data-tour='on'] .leaflet-control-zoom { display: none; }
+
+/* ---- Route ---- */
+.route-planned {
+  stroke: var(--route);
+  stroke-opacity: 0.45;
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  fill: none;
+}
+.route-casing {
+  stroke: var(--kiiz);
+  stroke-opacity: 0.9;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+[data-theme='dark'] .route-casing { stroke: var(--kok-dark); }
+.route-drawn {
+  stroke: var(--route);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* ---- Place markers (ornament frame) ---- */
+.pm-wrap { background: none; border: 0; }
+.pm-wrap:focus-visible { outline: none; }
+.pm-wrap:focus-visible .pm { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 50%; }
+.pm {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+.pm svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pm-frame { fill: var(--kiiz); stroke: var(--altyn); stroke-width: 2.5; stroke-linejoin: round; }
+.pm-horns { fill: none; stroke: var(--ken); stroke-width: 1.5; stroke-linecap: round; }
+.pm-core { fill: var(--kok); stroke: var(--kok-dark); stroke-width: 1; }
+.pm-n { position: relative; color: #fff; font: 800 12px/1 var(--font-body); }
+.pm.is-visited .pm-core { fill: var(--ken); }
+.pm.is-selected { transform: scale(1.25); }
+.pm.is-selected .pm-frame { fill: var(--altyn); stroke: var(--kok-dark); }
+.pm-wrap:hover .pm { transform: scale(1.12); }
+.pm-wrap:hover .pm.is-selected { transform: scale(1.25); }
+
+.pm--small {
+  border-radius: 50%;
+  background: var(--kok);
+  border: 2px solid var(--altyn);
+}
+.pm--small .pm-n { font-size: 10px; }
+.pm--small.is-visited { background: var(--ken); }
+.pm--small.is-selected { background: var(--altyn); border-color: var(--kok-dark); }
+.pm--small.is-selected .pm-n { color: var(--tus); }
+
+.leaflet-tooltip.pm-tip {
+  font: 650 13px/1.25 var(--font-body);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow-s);
+  padding: 3px 8px;
+}
+.leaflet-tooltip-top.pm-tip::before { border-top-color: var(--border-strong); }
+
+/* ---- Expedition marker (compass) ---- */
+.exp-wrap { background: none; border: 0; pointer-events: none; }
+.exp { position: relative; width: 44px; height: 44px; }
+.exp-pulse {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--route-glow);
+  animation: exp-pulse 1.8s ease-out infinite;
+}
+.exp-rot { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4)); }
+.exp-ring { fill: var(--kok-dark); stroke: var(--altyn); stroke-width: 2.5; }
+.exp-n { fill: var(--altyn); }
+.exp-s { fill: #f6efe0; }
+.exp-c { fill: var(--ken); }
+@keyframes exp-pulse {
+  from { transform: scale(0.7); opacity: 0.9; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+/* ---- Controls ---- */
+.leaflet-control-attribution {
+  font-size: 11px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  color: var(--text-muted) !important;
+}
+.leaflet-control-attribution a { color: var(--accent) !important; }
+.leaflet-bar { border: 1.5px solid var(--border-strong) !important; box-shadow: var(--shadow-s) !important; }
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+  background: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--border) !important;
+}
+.leaflet-bar a:hover { background: var(--surface-2); }

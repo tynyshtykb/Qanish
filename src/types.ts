@@ -54,6 +54,8 @@ export type Place = {
   /** Zoom used for the Then → Now comparison (satellite detail). */
   nowZoom?: number;
   year?: string;
+  /** Short label for the route scrubber tick (defaults to the first year in `year`). */
+  tick?: string;
   dateConfidence: Confidence;
   /** IDs of disputes.json entries relevant to this place. */
   variants?: string[];
@@ -62,6 +64,8 @@ export type Place = {
   why: L10n;
   sourceIds: number[];
   image?: PlaceImage;
+  /** Description of a known archive photo that is NOT free; rendered as a placeholder. */
+  archive?: L10n;
   quote?: { text: L10n; sourceId: number };
 };
 

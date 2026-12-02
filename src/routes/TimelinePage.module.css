@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.2rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+.detail { padding: 1.4rem 1.5rem; }
+.detail h2 { font-size: 1.6rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.8rem; }
+.text { font-size: 1.05rem; line-height: 1.65; }
+.place { display: flex; align-items: center; gap: 0.35rem; font-size: 0.88rem; color: var(--text-muted); }
+.place svg { width: 1em; height: 1em; }
+.final { border-color: var(--altyn); background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--altyn) 14%, var(--surface))); }
+.final h2 { color: var(--accent); }
+.final .text { font-family: var(--font-display); font-size: 1.15rem; }
+.tumar { float: right; width: 92px; margin: -0.4rem 0 0.4rem 1rem; }
+.mini {
+  position: relative;
+  min-height: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--altyn);
+  box-shadow: var(--shadow-s);
+}
+.mini > :global(.map) { position: absolute; inset: 0; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .mini { min-height: 320px; }
+}

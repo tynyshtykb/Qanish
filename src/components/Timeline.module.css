@@ -1,0 +1,75 @@
+.scroller {
+  overflow-x: auto;
+  padding: 0.5rem 0 1rem;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+.list {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  width: max-content;
+  margin: 0;
+  padding: 0 2rem;
+  list-style: none;
+}
+/* the "road" that draws itself */
+.list::before {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  top: 27px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--kok), var(--ken) 55%, var(--altyn));
+  transform-origin: left center;
+  animation: draw 1.4s var(--ease) both;
+}
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.item { scroll-snap-align: center; }
+.node {
+  position: relative;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.6rem 0.4rem 0.7rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+.node:hover { background: var(--surface); border-color: var(--border); }
+.active { background: var(--surface); border-color: var(--altyn); box-shadow: var(--shadow-s); transform: translateY(-3px); }
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--kok-dark);
+  background: var(--biruza);
+}
+.dot[data-conf='sources-differ'] { background: #e07b39; }
+.dot[data-conf='unverified'] { background: #e3b505; }
+.active .dot { transform: scale(1.25); box-shadow: 0 0 0 3px var(--altyn); }
+.year { font: 800 1rem/1.1 var(--font-display); color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.title { font-size: 0.8rem; line-height: 1.25; }
+
+.final .dot {
+  width: 30px;
+  height: 30px;
+  margin-top: -4px;
+  background: var(--altyn);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 50% 100%, 0 30%);
+  border-radius: 0;
+  box-shadow: none;
+}
+.final .year { color: var(--gold-text); }

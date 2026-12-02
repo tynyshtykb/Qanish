@@ -1,0 +1,40 @@
+.icon { width: 52px; height: 40px; color: var(--gold); margin-bottom: 0.4rem; }
+.h { font-size: 1.3rem; }
+.museums { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.museums li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.trip { padding: 1.4rem 1.5rem; }
+.fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.4rem;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.check input { width: 20px; height: 20px; accent-color: var(--kok); }
+.check span:nth-of-type(1) { flex: 1; }
+.order {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--altyn);
+  color: var(--tus);
+  font: 800 0.8rem var(--font-body);
+}
+.tripBtns { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+.legs { margin: 0 0 0.6rem; padding-left: 1.3rem; display: grid; gap: 0.2rem; }
+.legs li span { margin-right: 0.5rem; }
+.total { font: 700 1.1rem var(--font-display); color: var(--accent-2); }

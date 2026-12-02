@@ -1,0 +1,22 @@
+.wrap {
+  min-height: 50vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  color: var(--gold);
+}
+.icon {
+  width: 84px;
+  height: 84px;
+  animation: spin 6s linear infinite;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+}
+.label {
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

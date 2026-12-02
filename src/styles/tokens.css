@@ -1,0 +1,86 @@
+/* ---------------------------------------------------------------------------
+   Theme tokens — "modern Kazakh" palette.
+   Brand colours (fixed): көк, алтын, киіз, кен, бирюза, тұс, patina.
+   Semantic colours switch between light ("day steppe") and dark ("night steppe").
+   Text colours are chosen for WCAG AA contrast on their backgrounds.
+--------------------------------------------------------------------------- */
+:root {
+  --kok: #1f5fa8;          /* deep sky blue */
+  --kok-dark: #0f2f57;     /* night blue */
+  --altyn: #d9a441;        /* steppe gold */
+  --kiiz: #f6efe0;         /* ivory felt */
+  --ken: #b5532b;          /* ore / copper terracotta */
+  --ken-text: #96401c;     /* terracotta, AA on ivory */
+  --biruza: #2ba39b;       /* turquoise */
+  --tus: #1b1b1b;          /* ink */
+  --patina: #3f8f7f;       /* copper-green patina */
+
+  --font-display: 'Noto Serif Variable', 'Noto Serif', 'PT Serif', Georgia, serif;
+  --font-body: 'Inter Variable', 'Inter', 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+
+  --radius-s: 6px;
+  --radius: 12px;
+  --radius-l: 20px;
+  --topbar-h: 64px;
+  --panel-w: clamp(340px, 30vw, 440px);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  --badge-ok-bg: #dcf1ee;
+  --badge-ok-fg: #0b5049;
+  --badge-ok-border: #2ba39b;
+  --badge-differ-bg: #fde3cf;
+  --badge-differ-fg: #7f3206;
+  --badge-differ-border: #e07b39;
+  --badge-unver-bg: #fff1a8;
+  --badge-unver-fg: #5c4700;
+  --badge-unver-border: #d9a90f;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--kiiz);
+  --bg-deep: #efe4cd;
+  --surface: #fffcf5;
+  --surface-2: #f9f2e3;
+  --text: var(--tus);
+  --text-muted: #574f43;
+  --border: #d9c9a8;
+  --border-strong: #b89d6c;
+  --accent: var(--kok);
+  --accent-contrast: #ffffff;
+  --accent-2: var(--ken-text);
+  --gold: var(--altyn);
+  --gold-text: #8a6110;
+  --focus: #b5531f;
+  --shadow: 0 10px 30px -12px rgba(60, 40, 10, 0.35);
+  --shadow-s: 0 2px 8px -2px rgba(60, 40, 10, 0.25);
+  --overlay: rgba(27, 22, 12, 0.45);
+  --map-ink: #0f2f57;
+  --route: #b5532b;
+  --route-glow: rgba(217, 164, 65, 0.55);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1828;
+  --bg-deep: #07111d;
+  --surface: #10233b;
+  --surface-2: #142b48;
+  --text: #f4ecdc;
+  --text-muted: #c9bea9;
+  --border: #29466a;
+  --border-strong: #4a6c96;
+  --accent: #8dbdf5;
+  --accent-contrast: #0a1828;
+  --accent-2: #f0a77f;
+  --gold: var(--altyn);
+  --gold-text: #e9bd63;
+  --focus: #f2c25b;
+  --shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7);
+  --shadow-s: 0 2px 10px -2px rgba(0, 0, 0, 0.6);
+  --overlay: rgba(2, 8, 16, 0.6);
+  --map-ink: #f4ecdc;
+  --route: #e9a066;
+  --route-glow: rgba(217, 164, 65, 0.6);
+}

@@ -1,0 +1,92 @@
+.page {
+  --sheet-h: 150px;
+  position: relative;
+  height: calc(100dvh - var(--topbar-h));
+  display: grid;
+  grid-template-columns: var(--panel-w) 1fr;
+  overflow: hidden;
+}
+:global([data-tour='on']) .page { height: 100dvh; grid-template-columns: 1fr; }
+
+.panel {
+  position: relative;
+  z-index: 1100;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-right: 2px solid var(--altyn);
+  box-shadow: 6px 0 24px -14px rgba(0, 0, 0, 0.45);
+}
+.panel > :last-child { flex: 1; min-height: 0; }
+.handle { display: none; }
+
+.mapArea { position: relative; min-width: 0; min-height: 0; outline: none; }
+.mapArea > :global(.map) { position: absolute; inset: 0; }
+
+.compass {
+  position: absolute;
+  top: 104px;
+  left: 14px;
+  width: 64px;
+  height: 64px;
+  z-index: 1000;
+  color: var(--map-ink);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.thenNowBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1060;
+  box-shadow: var(--shadow);
+}
+.thenNowBtn[aria-pressed='true'] { --btn-bg: var(--altyn); --btn-fg: var(--tus); --btn-border: #b5832a; }
+.controls {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 28px;
+  z-index: 1060;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  .page { display: block; }
+  .page[data-sheet='peek'] { --sheet-h: 150px; }
+  .page[data-sheet='half'] { --sheet-h: 52dvh; }
+  .page[data-sheet='full'] { --sheet-h: calc(100dvh - var(--topbar-h) - 10px); }
+  .mapArea { position: absolute; inset: 0; }
+  .panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--sheet-h);
+    border-right: 0;
+    border-top: 2px solid var(--altyn);
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.45);
+    transition: height 0.35s var(--ease);
+  }
+  .handle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: none;
+    width: 100%;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+  .grip { width: 54px; height: 5px; border-radius: 3px; background: var(--border-strong); }
+  .controls { left: 8px; right: 8px; bottom: calc(var(--sheet-h) + 10px); transition: bottom 0.35s var(--ease); }
+  .page[data-sheet='full'] .controls { display: none; }
+  .compass { display: none; }
+  .thenNowBtn { top: 10px; right: 10px; }
+  :global(.leaflet-bottom) { bottom: var(--sheet-h); }
+}

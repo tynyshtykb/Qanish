@@ -1,0 +1,132 @@
+[
+  {
+    "id": "intro",
+    "placeId": null,
+    "durationMs": 7000,
+    "stamp": "1899 → 2026",
+    "caption": {
+      "kk": "Бір адам Қазақстанның жер астын қалай картаға түсірді?",
+      "en": "How did one person map Kazakhstan's underground?",
+      "ru": "Как один человек нанёс на карту недра Казахстана?"
+    }
+  },
+  {
+    "id": "tendik",
+    "placeId": "tendik",
+    "durationMs": 8000,
+    "zoom": 7,
+    "stamp": "1899",
+    "caption": {
+      "kk": "1899 жыл, сәуір. Баянауыл өңірі — Қаныш Сәтбаевтың туған жері [1][4][7]. Туған күні: 11 немесе 12 сәуір [1][4].",
+      "en": "April 1899. The Bayanaul area — birthplace of Kanysh Satbayev [1][4][7]. Day of birth: 11 or 12 April [1][4].",
+      "ru": "Апрель 1899 года. Баянаульский край — родина Каныша Сатпаева [1][4][7]. День рождения: 11 или 12 апреля [1][4]."
+    }
+  },
+  {
+    "id": "tomsk",
+    "placeId": "tomsk",
+    "durationMs": 8000,
+    "zoom": 6,
+    "stamp": "1921–1926",
+    "caption": {
+      "kk": "Томск технологиялық институты. 1926 жылы — тұңғыш қазақ тау-кен инженер-геологы [3][4][5][17].",
+      "en": "Tomsk Technological Institute. In 1926 — the first Kazakh mining engineer-geologist [3][4][5][17].",
+      "ru": "Томский технологический институт. В 1926 году — первый казахский горный инженер-геолог [3][4][5][17]."
+    }
+  },
+  {
+    "id": "karsakpay",
+    "placeId": "karsakpay",
+    "durationMs": 8000,
+    "zoom": 8,
+    "stamp": "1926 / 1927",
+    "caption": {
+      "kk": "Қарсақпай мыс зауыты — далалық жұмыстың басы: 1926 жылдың күзі [3][5] немесе 1927 жыл [12].",
+      "en": "The Karsakpay copper works — where the fieldwork began: autumn 1926 [3][5] or 1927 [12].",
+      "ru": "Карсакпайский медный завод — начало полевой работы: осень 1926 года [3][5] или 1927 год [12]."
+    }
+  },
+  {
+    "id": "zhezkazgan",
+    "placeId": "zhezkazgan",
+    "durationMs": 9000,
+    "zoom": 8,
+    "stamp": "1928",
+    "caption": {
+      "kk": "Жезқазған — әлемдегі ең бай мыс провинцияларының бірі [1][6][18]. Кейін 2 млн тоннадан астам мыс қоры дәлелденді [3][4].",
+      "en": "Zhezkazgan — one of the richest copper provinces in the world [1][6][18]. Later, more than 2 million tonnes of copper were proved [3][4].",
+      "ru": "Жезказган — одна из богатейших медных провинций мира [1][6][18]. Позже доказаны запасы более 2 млн тонн меди [3][4]."
+    }
+  },
+  {
+    "id": "moscow",
+    "placeId": "moscow",
+    "durationMs": 8000,
+    "zoom": 5,
+    "stamp": "1930",
+    "caption": {
+      "kk": "1930 жылдың көктемі, Мәскеу. Сәтбаев өз ұсыныстарын Госплан басшысы Г. М. Кржижановскийдің алдында қорғады [1][18].",
+      "en": "Spring 1930, Moscow. Satbayev defends his proposals before Gosplan head G. M. Krzhizhanovsky [1][18].",
+      "ru": "Весна 1930 года, Москва. Сатпаев защищает свои предложения перед руководителем Госплана Г. М. Кржижановским [1][18]."
+    }
+  },
+  {
+    "id": "ulytau",
+    "placeId": "ulytau",
+    "durationMs": 7000,
+    "zoom": 8,
+    "stamp": "1934",
+    "caption": {
+      "kk": "1934: Жезқазған–Ұлытау өңірінің мысы, көмірі, темірі және марганеці туралы баяндама [5].",
+      "en": "1934: a report on the copper, coal, iron and manganese of the Zhezkazgan–Ulytau district [5].",
+      "ru": "1934: доклад о меди, угле, железе и марганце Джезказган-Улытауского района [5]."
+    }
+  },
+  {
+    "id": "zhezdy",
+    "placeId": "zhezdy",
+    "durationMs": 9000,
+    "zoom": 9,
+    "stamp": "1942",
+    "caption": {
+      "kk": "1942: Жезді марганец кеніші 38 күнде іске қосылды; ферромарганец Магнитогор комбинатына жеткізілді [20][21].",
+      "en": "1942: the Zhezdy manganese mine is launched in 38 days; its ferromanganese goes to the Magnitogorsk combine [20][21].",
+      "ru": "1942: Жездинский марганцевый рудник запущен за 38 дней; ферромарганец идёт на Магнитогорский комбинат [20][21]."
+    }
+  },
+  {
+    "id": "almaty",
+    "placeId": "almaty",
+    "durationMs": 9000,
+    "zoom": 7,
+    "stamp": "1946 · 1958",
+    "caption": {
+      "kk": "1946: Қазақ КСР Ғылым академиясының тұңғыш президенті [3][25]. 1958: болжамдық металлогениялық карталар үшін Лениндік сыйлық [1][12][25].",
+      "en": "1946: first President of the Academy of Sciences of the Kazakh SSR [3][25]. 1958: Lenin Prize for forecast metallogenic maps [1][12][25].",
+      "ru": "1946: первый президент Академии наук Казахской ССР [3][25]. 1958: Ленинская премия за прогнозные металлогенические карты [1][12][25]."
+    }
+  },
+  {
+    "id": "satbayev",
+    "placeId": "satbayev",
+    "durationMs": 8000,
+    "zoom": 9,
+    "stamp": "1990",
+    "caption": {
+      "kk": "Кеншілер қаласы ғалымның есімін алды — Сәтбаев қаласы [23].",
+      "en": "A miners' city takes the scientist's name — Satbayev [23].",
+      "ru": "Город горняков получил имя учёного — Сатпаев [23]."
+    }
+  },
+  {
+    "id": "final",
+    "placeId": null,
+    "durationMs": 9000,
+    "stamp": "2026",
+    "caption": {
+      "kk": "2026 — Тәуелсіздікке 35 жыл. Сәтбаев картаны жерге салды, біз оны телефонға саламыз.",
+      "en": "2026 — 35 years of Independence. Satbayev drew the map on the land; we put it on the phone.",
+      "ru": "2026 — 35 лет Независимости. Сатпаев нанёс карту на землю — мы переносим её в телефон."
+    }
+  }
+]

@@ -8,11 +8,11 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>Сәтбаевтың картасы</title>
     <script>
-      // Apply the saved / system theme before first paint (avoids a flash).
+      // Apply the saved theme before first paint (avoids a flash). Default = light
+      // "day steppe": it reads best on a projector; the toggle switches to night.
       (function () {
         try {
-          var t = localStorage.getItem('satbayev-theme');
-          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var t = localStorage.getItem('satbayev-theme') === 'dark' ? 'dark' : 'light';
           document.documentElement.setAttribute('data-theme', t);
           var l = localStorage.getItem('satbayev-lang');
           if (l === 'kk' || l === 'en' || l === 'ru') document.documentElement.lang = l;

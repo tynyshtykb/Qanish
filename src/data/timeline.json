@@ -1,0 +1,448 @@
+[
+  {
+    "id": "t1899",
+    "year": "1899",
+    "placeId": "tendik",
+    "confidence": "sources-differ",
+    "variants": [
+      "birth-day"
+    ],
+    "sourceIds": [
+      1,
+      4,
+      7
+    ],
+    "title": {
+      "kk": "Дүниеге келді",
+      "en": "Born",
+      "ru": "Рождение"
+    },
+    "text": {
+      "kk": "1899 жылы сәуірде бұрынғы Семей облысы, Павлодар уезінде (қазіргі Баянауыл ауданы) дүниеге келді [1][4][7]. Туған күні: 11 сәуір [1] немесе 12 сәуір [4].",
+      "en": "Born in April 1899 in the Pavlodar district of the former Semipalatinsk region (today Bayanaul district) [1][4][7]. Day of birth: 11 April [1] or 12 April [4].",
+      "ru": "Родился в апреле 1899 года в Павлодарском уезде бывшей Семипалатинской области (ныне Баянаульский район) [1][4][7]. День рождения: 11 апреля [1] или 12 апреля [4]."
+    }
+  },
+  {
+    "id": "t1921",
+    "year": "1921",
+    "placeId": "tomsk",
+    "confidence": "confirmed",
+    "sourceIds": [
+      3,
+      4,
+      5,
+      17
+    ],
+    "title": {
+      "kk": "Томскіге оқуға түсті",
+      "en": "Enters the Tomsk institute",
+      "ru": "Поступление в Томске"
+    },
+    "text": {
+      "kk": "Томск технологиялық институтына (қазіргі Томск политехникалық университеті) оқуға түсті [3][4][5][17].",
+      "en": "Enters the Tomsk Technological Institute (now Tomsk Polytechnic University) [3][4][5][17].",
+      "ru": "Поступает в Томский технологический институт (ныне Томский политехнический университет) [3][4][5][17]."
+    }
+  },
+  {
+    "id": "t1926",
+    "year": "1926",
+    "placeId": "karsakpay",
+    "confidence": "sources-differ",
+    "variants": [
+      "karsakpay-start"
+    ],
+    "sourceIds": [
+      3,
+      4,
+      5,
+      12,
+      17
+    ],
+    "title": {
+      "kk": "Тұңғыш қазақ тау-кен инженер-геологы",
+      "en": "First Kazakh mining engineer-geologist",
+      "ru": "Первый казахский горный инженер-геолог"
+    },
+    "text": {
+      "kk": "Институтты тау-кен инженер-геологы ретінде бітірді — осы саладағы тұңғыш қазақ маманы [3][4][5][17]. Қарсақпай мыс зауытына жұмысқа келді: 1926 жылдың күзінде [3][5] немесе 1927 жылы [12].",
+      "en": "Graduates as a mining engineer-geologist — the first Kazakh specialist of this kind [3][4][5][17]. Starts work at the Karsakpay copper works: autumn 1926 [3][5] or 1927 [12].",
+      "ru": "Оканчивает институт как горный инженер-геолог — первый казахский специалист такого профиля [3][4][5][17]. Начинает работу на Карсакпайском медном заводе: осенью 1926 года [3][5] или в 1927 году [12]."
+    }
+  },
+  {
+    "id": "t1927",
+    "year": "1927–1928",
+    "placeId": "karaganda",
+    "confidence": "confirmed",
+    "sourceIds": [
+      7
+    ],
+    "title": {
+      "kk": "Алғашқы ғылыми еңбектер",
+      "en": "First scientific works",
+      "ru": "Первые научные работы"
+    },
+    "text": {
+      "kk": "Жезқазған, Қарсақпай, Атбасар, Спасск аудандары, Қарағанды көмір бассейні және Қаратаудың полиметалл кендері туралы еңбектер [7].",
+      "en": "Works on the Zhezkazgan, Karsakpay, Atbasar and Spassk districts, the Karaganda coal basin and the Karatau polymetallic ores [7].",
+      "ru": "Работы о Джезказганском, Карсакпайском, Атбасарском и Спасском районах, Карагандинском угольном бассейне и полиметаллических рудах Каратау [7]."
+    }
+  },
+  {
+    "id": "t1928",
+    "year": "1928",
+    "placeId": "zhezkazgan",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      6,
+      18,
+      20
+    ],
+    "title": {
+      "kk": "Жезқазған — бай мыс өлкесі",
+      "en": "Zhezkazgan — a rich copper province",
+      "ru": "Жезказган — богатая медная провинция"
+    },
+    "text": {
+      "kk": "Жезқазған өңірінде мыстың бай қоры бар деген қорытындыға келді [1][6][18]; сол жылы Жездіде марганец қорының ізін алғаш байқады [6][20].",
+      "en": "Concludes that the Zhezkazgan region holds rich copper reserves [1][6][18]; the same year he first notices signs of manganese at Zhezdy [6][20].",
+      "ru": "Приходит к выводу о богатых запасах меди в Джезказганском районе [1][6][18]; в том же году впервые замечает признаки марганца в Жезды [6][20]."
+    }
+  },
+  {
+    "id": "t1929",
+    "year": "1929",
+    "placeId": "karsakpay",
+    "confidence": "confirmed",
+    "sourceIds": [
+      5,
+      17,
+      18,
+      19
+    ],
+    "title": {
+      "kk": "Барлау бөлімінің басшысы",
+      "en": "Head of the exploration department",
+      "ru": "Руководитель геологоразведки"
+    },
+    "text": {
+      "kk": "Қарсақпай мыс комбинатының геологиялық барлау бөлімін басқарды; кейін бөлім Жезқазған геологиялық барлау партиясы болып қайта құрылды [5][17][18][19].",
+      "en": "Heads the geological-exploration department of the Karsakpay copper combine, later reorganised into the Zhezkazgan geological-exploration party [5][17][18][19].",
+      "ru": "Возглавляет геологоразведочный отдел Карсакпайского медного комбината, позже преобразованный в Джезказганскую геологоразведочную партию [5][17][18][19]."
+    }
+  },
+  {
+    "id": "t1930",
+    "year": "1930",
+    "placeId": "moscow",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      18
+    ],
+    "title": {
+      "kk": "Мәскеудегі қорғау",
+      "en": "Defence in Moscow",
+      "ru": "Защита в Москве"
+    },
+    "text": {
+      "kk": "Көктемде ВСНХ шешімімен келіспей, Мәскеуде Госплан басшысы Г. М. Кржижановскийдің алдында өз ұсыныстарын қорғады [1][18].",
+      "en": "In spring, disagreeing with a VSNKh decision, he defends his proposals in Moscow before Gosplan head G. M. Krzhizhanovsky [1][18].",
+      "ru": "Весной, не согласившись с решением ВСНХ, защищает свои предложения в Москве перед руководителем Госплана Г. М. Кржижановским [1][18]."
+    }
+  },
+  {
+    "id": "t1930s",
+    "year": "1930–1933",
+    "placeId": "zhezkazgan",
+    "confidence": "sources-differ",
+    "variants": [
+      "copper-2mt-year"
+    ],
+    "sourceIds": [
+      3,
+      4,
+      5,
+      18
+    ],
+    "title": {
+      "kk": "2 млн тоннадан астам мыс",
+      "en": "Over 2 million tonnes of copper",
+      "ru": "Более 2 млн тонн меди"
+    },
+    "text": {
+      "kk": "Сәтбаевтың тобы Үлкен Жезқазғанда 2 млн тоннадан астам мыс қорын дәлелдеді; бұрын ол 60 мың тонна деп есептелген [3][4]. Мерзімі: 1930 жыл [3][18], 1931 жылдың соңы [5], 1932 жылға қарай [4] немесе 1933 жылға дейін [18].",
+      "en": "Satbayev’s team proves more than 2 million tonnes of copper at Big Zhezkazgan, earlier put at 60 thousand tonnes [3][4]. Timing: 1930 [3][18], end of 1931 [5], by 1932 [4] or by 1933 [18].",
+      "ru": "Группа Сатпаева доказывает запасы Большого Джезказгана более 2 млн тонн меди, прежде оценивавшиеся в 60 тысяч тонн [3][4]. Срок: 1930 год [3][18], конец 1931 года [5], к 1932 году [4] или к 1933 году [18]."
+    }
+  },
+  {
+    "id": "t1932",
+    "year": "1932",
+    "placeId": "zhezkazgan",
+    "confidence": "confirmed",
+    "sourceIds": [
+      4,
+      18
+    ],
+    "title": {
+      "kk": "Алғашқы монография",
+      "en": "First monograph",
+      "ru": "Первая монография"
+    },
+    "text": {
+      "kk": "«Джезказганский медно-рудный район и его минеральные ресурсы» монографиясы жарық көрді [4][18].",
+      "en": "Publishes the monograph “The Zhezkazgan copper-ore district and its mineral resources” [4][18].",
+      "ru": "Выходит монография «Джезказганский медно-рудный район и его минеральные ресурсы» [4][18]."
+    }
+  },
+  {
+    "id": "t1934",
+    "year": "1934",
+    "placeId": "ulytau",
+    "confidence": "confirmed",
+    "sourceIds": [
+      5
+    ],
+    "title": {
+      "kk": "Ғылым академиясындағы баяндама",
+      "en": "Report to the Academy of Sciences",
+      "ru": "Доклад в Академии наук"
+    },
+    "text": {
+      "kk": "КСРО Ғылым академиясының сессиясында Жезқазған–Ұлытау өңірінің мысы, көмірі, темірі, марганеці және басқа пайдалы қазбалары туралы баяндама жасады [5].",
+      "en": "Reports on the copper, coal, iron, manganese and other minerals of the Zhezkazgan–Ulytau district at a session of the USSR Academy of Sciences [5].",
+      "ru": "Выступает на сессии АН СССР с докладом о меди, угле, железе, марганце и других полезных ископаемых Джезказган-Улытауского района [5]."
+    }
+  },
+  {
+    "id": "t1941",
+    "year": "1941",
+    "placeId": "almaty",
+    "confidence": "unverified",
+    "sourceIds": [
+      1,
+      4
+    ],
+    "title": {
+      "kk": "Геология ғылымдары институты",
+      "en": "Institute of Geological Sciences",
+      "ru": "Институт геологических наук"
+    },
+    "text": {
+      "kk": "Геология ғылымдары институтының директоры болды [1][4]. Зерттеу кестесіндегі 1941–1964 жылдары тексерілген беттерде көрсетілмеген — тағы бір дереккөз қажет.",
+      "en": "Director of the Institute of Geological Sciences [1][4]. The years 1941–1964 from the research table are not stated on the checked pages — another source is needed.",
+      "ru": "Директор Института геологических наук [1][4]. Годы 1941–1964 из исследовательской таблицы на проверенных страницах не указаны — нужен ещё один источник."
+    }
+  },
+  {
+    "id": "t1942a",
+    "year": "1942",
+    "placeId": "zhezdy",
+    "confidence": "sources-differ",
+    "variants": [
+      "zhezdy-june12",
+      "zhezdy-share"
+    ],
+    "sourceIds": [
+      6,
+      20,
+      21,
+      22
+    ],
+    "title": {
+      "kk": "Жезді марганец кеніші",
+      "en": "Zhezdy manganese mine",
+      "ru": "Жездинский марганцевый рудник"
+    },
+    "text": {
+      "kk": "Сәтбаевтың бастамасымен барланған Жезді марганец кеніші 38 күнде іске қосылды [20][21]; ферромарганец Магнитогор комбинатына жеткізілді [20]. 1942 жылғы 12 маусым — құрылыстың басталуы [20] немесе алғашқы партияның жөнелтілуі [6].",
+      "en": "The Zhezdy manganese mine, explored on Satbayev’s initiative, is launched in 38 days [20][21]; its ferromanganese goes to the Magnitogorsk combine [20]. 12 June 1942 is either the start of construction [20] or the shipment of the first batch [6].",
+      "ru": "Жездинский марганцевый рудник, разведанный по инициативе Сатпаева, запущен за 38 дней [20][21]; ферромарганец идёт на Магнитогорский комбинат [20]. 12 июня 1942 года — начало строительства [20] или отправка первой партии [6]."
+    }
+  },
+  {
+    "id": "t1942b",
+    "year": "1942",
+    "placeId": "zhezkazgan",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      4,
+      25
+    ],
+    "title": {
+      "kk": "КСРО Мемлекеттік сыйлығы",
+      "en": "USSR State Prize",
+      "ru": "Государственная премия СССР"
+    },
+    "text": {
+      "kk": "КСРО Мемлекеттік (Сталиндік) сыйлығын алды [1][4][25]; [4] бойынша — II дәрежелі, [25] бойынша — монографиясы үшін.",
+      "en": "Receives the USSR State (Stalin) Prize [1][4][25]; of the second degree according to [4], for a monograph according to [25].",
+      "ru": "Получает Государственную (Сталинскую) премию СССР [1][4][25]; по [4] — II степени, по [25] — за монографию."
+    }
+  },
+  {
+    "id": "t1946",
+    "year": "1946",
+    "placeId": "almaty",
+    "confidence": "confirmed",
+    "sourceIds": [
+      3,
+      25
+    ],
+    "title": {
+      "kk": "Ғылым академиясының тұңғыш президенті",
+      "en": "First President of the Academy of Sciences",
+      "ru": "Первый президент Академии наук"
+    },
+    "text": {
+      "kk": "1946 жылғы 3 маусымда Қазақ КСР Ғылым академиясының тұңғыш президенті болып сайланды; сол жылы КСРО Ғылым академиясының академигі атанды [3][25].",
+      "en": "On 3 June 1946 he is elected the first President of the Academy of Sciences of the Kazakh SSR; the same year he becomes an academician of the USSR Academy of Sciences [3][25].",
+      "ru": "3 июня 1946 года избран первым президентом Академии наук Казахской ССР; в том же году становится академиком АН СССР [3][25]."
+    }
+  },
+  {
+    "id": "t1954",
+    "year": "1954",
+    "placeId": "satbayev",
+    "confidence": "unverified",
+    "sourceIds": [
+      23
+    ],
+    "title": {
+      "kk": "Кеншілер қаласының негізі",
+      "en": "A miners' town is founded",
+      "ru": "Основан город горняков"
+    },
+    "text": {
+      "kk": "Жезқазған кеншілері үшін қала негізделді; 1956 жылы ол Никольский деп аталды [23]. Әзірге тек энциклопедиялық дереккөз.",
+      "en": "A town is founded for the Zhezkazgan miners; in 1956 it is named Nikolsky [23]. So far an encyclopedic source only.",
+      "ru": "Для горняков Джезказгана основан город; в 1956 году он получает название Никольский [23]. Пока только энциклопедический источник."
+    }
+  },
+  {
+    "id": "t1958",
+    "year": "1958",
+    "placeId": "almaty",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      12,
+      25
+    ],
+    "title": {
+      "kk": "Лениндік сыйлық",
+      "en": "Lenin Prize",
+      "ru": "Ленинская премия"
+    },
+    "text": {
+      "kk": "Оның басшылығымен геологтар тобы Орталық Қазақстанның болжамдық металлогениялық карталары үшін Лениндік сыйлық алды [1][12][25].",
+      "en": "A group of geologists led by him receives the Lenin Prize for the forecast metallogenic maps of Central Kazakhstan [1][12][25].",
+      "ru": "Группа геологов во главе с ним получает Ленинскую премию за прогнозные металлогенические карты Центрального Казахстана [1][12][25]."
+    }
+  },
+  {
+    "id": "t1964",
+    "year": "1964",
+    "placeId": "moscow",
+    "confidence": "confirmed",
+    "sourceIds": [
+      1,
+      3,
+      4,
+      7,
+      25
+    ],
+    "title": {
+      "kk": "Ғалымның өмірден өтуі",
+      "en": "Death of the scientist",
+      "ru": "Кончина учёного"
+    },
+    "text": {
+      "kk": "1964 жылғы 31 қаңтарда Мәскеуде қайтыс болды [1][3][4][25]; Алматыда жерленді [7][25].",
+      "en": "Dies in Moscow on 31 January 1964 [1][3][4][25]; buried in Almaty [7][25].",
+      "ru": "Скончался в Москве 31 января 1964 года [1][3][4][25]; похоронен в Алма-Ате [7][25]."
+    }
+  },
+  {
+    "id": "t1989",
+    "year": "1989",
+    "placeId": "almaty",
+    "confidence": "unverified",
+    "sourceIds": [
+      8
+    ],
+    "title": {
+      "kk": "Мемориалдық музей",
+      "en": "Memorial Museum",
+      "ru": "Мемориальный музей"
+    },
+    "text": {
+      "kk": "Туғанына 90 жыл толуына орай Алматыда Сәтбаевтың мемориалдық музейі ашылды; 2009 жылдан бері — Ғылым академиясының ғимаратында [8]. Әзірге тек энциклопедиялық дереккөз.",
+      "en": "For the 90th anniversary of his birth, the Satbayev Memorial Museum opens in Almaty; since 2009 it has been in the Academy of Sciences building [8]. So far an encyclopedic source only.",
+      "ru": "К 90-летию со дня рождения в Алматы открывается Мемориальный музей Сатпаева; с 2009 года — в здании Академии наук [8]. Пока только энциклопедический источник."
+    }
+  },
+  {
+    "id": "t1990",
+    "year": "1990",
+    "placeId": "satbayev",
+    "confidence": "unverified",
+    "sourceIds": [
+      23
+    ],
+    "title": {
+      "kk": "Сәтбаев қаласы",
+      "en": "Satbayev city",
+      "ru": "Город Сатпаев"
+    },
+    "text": {
+      "kk": "Никольский қаласына Қаныш Сәтбаевтың есімі берілді [23]. Әзірге тек энциклопедиялық дереккөз.",
+      "en": "The town of Nikolsky is renamed after Kanysh Satbayev [23]. So far an encyclopedic source only.",
+      "ru": "Город Никольский переименован в честь Каныша Сатпаева [23]. Пока только энциклопедический источник."
+    }
+  },
+  {
+    "id": "t2024",
+    "year": "2024",
+    "placeId": null,
+    "confidence": "confirmed",
+    "sourceIds": [
+      2,
+      11,
+      25
+    ],
+    "title": {
+      "kk": "125 жыл",
+      "en": "125 years",
+      "ru": "125 лет"
+    },
+    "text": {
+      "kk": "Ғалымның туғанына 125 жыл толды [2][11][25].",
+      "en": "The 125th anniversary of the scientist’s birth [2][11][25].",
+      "ru": "125 лет со дня рождения учёного [2][11][25]."
+    }
+  },
+  {
+    "id": "t2026",
+    "year": "2026",
+    "placeId": null,
+    "confidence": "confirmed",
+    "sourceIds": [],
+    "final": true,
+    "title": {
+      "kk": "Тәуелсіздікке 35 жыл: Сәтбаевтың картасы бізге не береді?",
+      "en": "35 years of Independence: what does Satbayev's map give us today?",
+      "ru": "35 лет Независимости: что даёт нам сегодня карта Сатпаева?"
+    },
+    "text": {
+      "kk": "Сәтбаев жер қойнауының картасын далада жасады. Бүгін біз сол жолды телефонда қайта жүріп өтеміз: деректі тексеруді, дереккөзге сілтеуді және туған жерді тануды үйренеміз. Сәтбаев картаны жерге салды, біз оны телефонға саламыз.",
+      "en": "Satbayev made his map of the underground in the field. Today we retrace his route on a phone — learning to check facts, cite sources and know our homeland. Satbayev drew the map on the land; we put it on the phone.",
+      "ru": "Сатпаев создавал карту недр в поле. Сегодня мы проходим его путь заново — в телефоне: учимся проверять факты, ссылаться на источники и узнавать родную землю. Сатпаев нанёс карту на землю — мы переносим её в телефон."
+    }
+  }
+]

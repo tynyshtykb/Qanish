@@ -1,0 +1,6 @@
+.box { margin: 0 0 0.9rem; }
+.box h3 svg { width: 1.05em; height: 1.05em; }
+.variant + .variant { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px dashed currentColor; }
+.topic { font-weight: 700; margin-bottom: 0.2rem; }
+.variant ul { margin: 0; padding-left: 1.2rem; }
+.note { font-size: 0.8rem; margin: 0.3rem 0 0; font-style: italic; }

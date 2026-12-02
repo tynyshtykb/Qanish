@@ -1,0 +1,47 @@
+{
+  "respondentsBefore": null,
+  "respondentsAfter": null,
+  "collectedOn": null,
+  "items": [
+    {
+      "id": "only-academician",
+      "label": {
+        "kk": "Сәтбаевты тек академик ретінде білетіндер, %",
+        "en": "Know Satbayev only as an academician, %",
+        "ru": "Знают Сатпаева только как академика, %"
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "name-a-place",
+      "label": {
+        "kk": "Сәтбаевқа байланысты кемінде бір жерді атай алатындар, %",
+        "en": "Can name at least one place linked to Satbayev, %",
+        "ru": "Могут назвать хотя бы одно место, связанное с Сатпаевым, %"
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "zhezdy-manganese",
+      "label": {
+        "kk": "Жездіде не өндірілгенін білетіндер, %",
+        "en": "Know what was mined at Zhezdy, %",
+        "ru": "Знают, что добывали в Жезды, %"
+      },
+      "before": null,
+      "after": null
+    },
+    {
+      "id": "want-to-visit",
+      "label": {
+        "kk": "Картадағы музейге не жерге барғысы келетіндер, %",
+        "en": "Want to visit a museum or place from the map, %",
+        "ru": "Хотят посетить музей или место с карты, %"
+      },
+      "before": null,
+      "after": null
+    }
+  ]
+}
